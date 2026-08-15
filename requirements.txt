@@ -50,6 +50,9 @@ PyYAML>=6.0
 
 # --- 本项目 scripts/ 数据分析脚本额外使用 ---
 # nibabel / scipy / scikit-image 已包含在上文
+# 结石难度有序分类: pip install mord lightgbm
+mord>=0.7
+lightgbm>=4.0
 
 # --- 可选：LightGBM 子项目（LightGBM/ 目录）---
 # pip install -r LightGBM/requirements.txt
