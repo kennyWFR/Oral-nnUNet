@@ -1,23 +1,38 @@
 """
 重命名 Dataset001_XXY 中的图像和标签文件，使其符合 nnU-Net 命名规范。
 
-imagesTr:
+imagesTr / imagesTest:
     image3.nii.gz / image_3.nii.gz / image7.nii -> image_3_0000.nii.gz
 
-labelsTr:
+labelsTr / labelsTest:
     mask3.nii.gz / image_3.nii.gz / image3301546196.nii -> image_3.nii.gz
 
 .nii 转 .nii.gz 时会用 nibabel 真正压缩，不会只改扩展名。
+
+用法:
+  python scripts/文件重命名.py
+  python scripts/文件重命名.py --split train
+  python scripts/文件重命名.py --split test
+  python scripts/文件重命名.py --split all
 """
+from __future__ import annotations
+
+import argparse
 import os
 import re
-import sys
 import tempfile
+from pathlib import Path
 
 import numpy as np
 import nibabel as nib
 
-DEFAULT_DATASET_DIR = r"/nnUNet_raw/Dataset001_XXY"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_DATASET_DIR = REPO_ROOT / "nnUNet_raw" / "Dataset001_XXY"
+
+SPLIT_DIRS = {
+    "train": ("imagesTr", "labelsTr"),
+    "test": ("imagesTest", "labelsTest"),
+}
 NIFTI_EXTENSIONS = (".nii.gz", ".nii")
 
 
@@ -78,9 +93,9 @@ def _list_nifti_files(directory):
     return sorted(f for f in os.listdir(directory) if f.endswith(NIFTI_EXTENSIONS))
 
 
-def count_images_tr(directory):
-    """统计 imagesTr 目录下的文件数量并打印"""
-    print("[imagesTr] 文件统计")
+def count_images(directory, tag="images"):
+    """统计图像目录下的文件数量并打印"""
+    print(f"[{tag}] 文件统计")
     print("=" * 60)
 
     if not os.path.exists(directory):
@@ -219,7 +234,7 @@ def _rename_file(directory, filename, new_name, rename_count, skip_count, as_lab
     return rename_count + 1, skip_count
 
 
-def rename_images(directory):
+def rename_images(directory, tag="imagesTr"):
     if not os.path.exists(directory):
         print(f"错误：目录不存在 - {directory}")
         return
@@ -229,7 +244,7 @@ def rename_images(directory):
         print(f"未找到 NIfTI 文件: {directory}")
         return
 
-    print(f"[imagesTr] 开始重命名，共 {len(files)} 个文件\n")
+    print(f"[{tag}] 开始重命名，共 {len(files)} 个文件\n")
     print("=" * 60)
 
     rename_count = 0
@@ -256,13 +271,13 @@ def rename_images(directory):
         )
 
     print("=" * 60)
-    print("imagesTr 处理完成:")
+    print(f"{tag} 处理完成:")
     print(f"  已重命名: {rename_count} 个文件")
     print(f"  已跳过: {skip_count} 个文件")
     print(f"  总计: {len(files)} 个文件\n")
 
 
-def rename_labels(directory):
+def rename_labels(directory, tag="labelsTr"):
     if not os.path.exists(directory):
         print(f"错误：目录不存在 - {directory}")
         return
@@ -272,7 +287,7 @@ def rename_labels(directory):
         print(f"未找到 NIfTI 文件: {directory}")
         return
 
-    print(f"[labelsTr] 开始重命名，共 {len(files)} 个文件\n")
+    print(f"[{tag}] 开始重命名，共 {len(files)} 个文件\n")
     print("=" * 60)
 
     rename_count = 0
@@ -300,24 +315,53 @@ def rename_labels(directory):
         )
 
     print("=" * 60)
-    print("labelsTr 处理完成:")
+    print(f"{tag} 处理完成:")
     print(f"  已重命名: {rename_count} 个文件")
     print(f"  已跳过: {skip_count} 个文件")
     print(f"  总计: {len(files)} 个文件\n")
 
 
-def main(dataset_dir):
-    images_dir = os.path.join(dataset_dir, "imagesTr")
-    labels_dir = os.path.join(dataset_dir, "labelsTr")
+def process_split(dataset_dir: Path, split: str) -> None:
+    images_name, labels_name = SPLIT_DIRS[split]
+    images_dir = dataset_dir / images_name
+    labels_dir = dataset_dir / labels_name
 
-    print(f"数据集目录: {dataset_dir}\n")
-    count_images_tr(images_dir)
-    rename_images(images_dir)
-    rename_labels(labels_dir)
+    print(f"--- split={split} ---")
+    count_images(str(images_dir), tag=images_name)
+    rename_images(str(images_dir), tag=images_name)
+    rename_labels(str(labels_dir), tag=labels_name)
     print("重命名后统计:")
-    count_images_tr(images_dir)
+    count_images(str(images_dir), tag=images_name)
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="重命名 nnU-Net 数据集图像/标签文件")
+    parser.add_argument(
+        "dataset_dir",
+        nargs="?",
+        default=str(DEFAULT_DATASET_DIR),
+        help="数据集目录，默认 nnUNet_raw/Dataset001_XXY",
+    )
+    parser.add_argument(
+        "--split",
+        choices=("train", "test", "all"),
+        default="train",
+        help="train=imagesTr+labelsTr, test=imagesTest+labelsTest, all=两者都处理",
+    )
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+    dataset_dir = Path(args.dataset_dir).resolve()
+    print(f"数据集目录: {dataset_dir}\n")
+
+    splits = ("train", "test") if args.split == "all" else (args.split,)
+    for split in splits:
+        process_split(dataset_dir, split)
+        if len(splits) > 1:
+            print()
 
 
 if __name__ == "__main__":
-    dataset_dir = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_DATASET_DIR
-    main(dataset_dir)
+    main()
