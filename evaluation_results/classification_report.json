@@ -1,0 +1,86 @@
+{
+  "background": {
+    "precision": 0.9984664762377249,
+    "recall": 0.9987390418849249,
+    "f1-score": 0.9986027404623297,
+    "support": 18583488.0
+  },
+  "stone": {
+    "precision": 0.9437185929648241,
+    "recall": 0.9989361702127659,
+    "f1-score": 0.9705426356589147,
+    "support": 940.0
+  },
+  "gland": {
+    "precision": 0.9759947568372176,
+    "recall": 0.9803289297509595,
+    "f1-score": 0.9781570421829598,
+    "support": 89624.0
+  },
+  "lower_skull": {
+    "precision": 0.9798153675958686,
+    "recall": 0.9746565855879786,
+    "f1-score": 0.977229168351017,
+    "support": 210824.0
+  },
+  "upper_skull": {
+    "precision": 0.9718079196177206,
+    "recall": 0.9639181269745216,
+    "f1-score": 0.9678469443607619,
+    "support": 591599.0
+  },
+  "upper_teeth": {
+    "precision": 0.9754590498396969,
+    "recall": 0.9870237112185914,
+    "f1-score": 0.9812073059896215,
+    "support": 50862.0
+  },
+  "lower_teeth": {
+    "precision": 0.9750832613790551,
+    "recall": 0.9843353090601186,
+    "f1-score": 0.9796874419065796,
+    "support": 40154.0
+  },
+  "left_ear": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 0.0
+  },
+  "left_eye": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 0.0
+  },
+  "right_ear": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 0.0
+  },
+  "right_eye": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 0.0
+  },
+  "micro avg": {
+    "precision": 0.997252056511602,
+    "recall": 0.9972824824603216,
+    "f1-score": 0.997267269253893,
+    "support": 19567491.0
+  },
+  "macro avg": {
+    "precision": 0.620031402224737,
+    "recall": 0.626176170426351,
+    "f1-score": 0.6230248435374712,
+    "support": 19567491.0
+  },
+  "weighted avg": {
+    "precision": 0.9972461931423159,
+    "recall": 0.9972824824603216,
+    "f1-score": 0.9972635675743926,
+    "support": 19567491.0
+  }
+}
