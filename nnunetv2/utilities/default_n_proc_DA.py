@@ -20,7 +20,10 @@ def get_allowed_n_proc_DA():
     if 'nnUNet_n_proc_DA' in os.environ.keys():
         use_this = int(os.environ['nnUNet_n_proc_DA'])
     else:
-        hostname = subprocess.getoutput(['hostname'])
+        try:
+            hostname = subprocess.getoutput(['hostname'])
+        except (UnicodeDecodeError, Exception):
+            hostname = 'unknown'
         if hostname in ['Fabian', 'isensee-']:
             use_this = 12
         elif hostname in ['hdf19-gpu16', 'hdf19-gpu17', 'hdf19-gpu18', 'hdf19-gpu19', 'e230-AMDworkstation']:
