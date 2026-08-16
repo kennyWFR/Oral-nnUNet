@@ -79,8 +79,6 @@ class GradCAM3D:
     def cam_from_output(self, output: torch.Tensor, target_class: int, retain_graph: bool = False) -> np.ndarray:
         score = output[:, target_class].sum()
         self.model.zero_grad(set_to_none=True)
-        if self.activations is not None and self.activations.grad is not None:
-            self.activations.grad = None
         score.backward(retain_graph=retain_graph)
         weights = torch.mean(self.gradients, dim=(2, 3, 4), keepdim=True)
         cam = torch.sum(weights * self.activations, dim=1).squeeze(0)
@@ -144,7 +142,8 @@ def probe_shape(model, device, shape_dhw: tuple[int, int, int]) -> bool:
     d, h, w = shape_dhw
     assert d % DIV_D == 0 and h % DIV_HW == 0 and w % DIV_HW == 0, shape_dhw
     try:
-        torch.cuda.empty_cache()
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
         x = torch.zeros(1, 1, d, h, w, device=device, dtype=torch.float32)
         model.zero_grad(set_to_none=True)
         y = model(x)
@@ -153,16 +152,15 @@ def probe_shape(model, device, shape_dhw: tuple[int, int, int]) -> bool:
         y[:, 1].sum().backward()
         model.zero_grad(set_to_none=True)
         del x, y
-        torch.cuda.empty_cache()
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
         return True
-    except RuntimeError as e:
+    except Exception as e:
         msg = str(e).lower()
         model.zero_grad(set_to_none=True)
-        torch.cuda.empty_cache()
-        if "out of memory" in msg:
-            return False
-        # 尺寸不兼容也视为失败（理论上已对齐）
-        if "sizes of tensors must match" in msg:
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
+        if any(k in msg for k in ("out of memory", "cuda", "sizes of tensors must match")):
             return False
         raise
 
@@ -186,18 +184,28 @@ def choose_input_geometry(model, device, train_patch, vol_shape):
         if s < full_plane and s not in plane_sizes:
             plane_sizes.append(s)
 
-    print("  探测可运行的 [D_ctx, H, W] (已对齐下采样整除约束) ...")
+    # 12GB 上从大尺寸开探会直接把进程打死（来不及抛 OOM）。
+    # 按体素数设预算，并在每个平面上从小 D 往上试，取能跑的最大 D。
+    train_voxels = max(1, d_train * 192 * 192)
+    vram_gb = torch.cuda.get_device_properties(0).total_memory / 1024**3 if device.type == "cuda" else 24.0
+    max_voxels = int(train_voxels * max(1.2, vram_gb / 8.0))
+    print(f"  探测可运行的 [D_ctx, H, W] (已对齐下采样整除约束, voxel预算={max_voxels}) ...")
     for plane in plane_sizes:
-        for d_ctx in candidates_d:
+        best = None
+        for d_ctx in sorted(candidates_d):
             shape = (d_ctx, plane, plane)
+            if d_ctx * plane * plane > max_voxels:
+                print(f"    skip {shape}: 超过体素预算", flush=True)
+                continue
+            print(f"    try {shape} ...", flush=True)
             ok = probe_shape(model, device, shape)
             mem = torch.cuda.max_memory_allocated() / 1024**3 if device.type == "cuda" else 0
-            print(f"    try {shape}: {'OK' if ok else 'FAIL'} (peak ~{mem:.2f} GB)")
+            print(f"    try {shape}: {'OK' if ok else 'FAIL'} (peak ~{mem:.2f} GB)", flush=True)
             if device.type == "cuda":
                 torch.cuda.reset_peak_memory_stats()
-            torch.cuda.empty_cache()
+                torch.cuda.empty_cache()
             if ok:
-                return {
+                best = {
                     "d_ctx": d_ctx,
                     "ph": plane,
                     "pw": plane,
@@ -205,6 +213,10 @@ def choose_input_geometry(model, device, train_patch, vol_shape):
                     "vol_h": h_vol,
                     "vol_w": w_vol,
                 }
+            elif best is not None:
+                break
+        if best is not None:
+            return best
     raise RuntimeError("无法找到可运行的 Grad-CAM 输入尺寸，请减小体积或换更大显存 GPU")
 
 
@@ -296,9 +308,13 @@ def compute_full_fov_center_slice_cam(
                         cam_count[z, hs:hs + valid_h, ws:ws + valid_w] += 1
 
                 del x, out
+                gradcam.activations = None
+                gradcam.gradients = None
                 done += 1
                 if done % 5 == 0 or done == n_total:
-                    print(f"    进度 {done}/{n_total}")
+                    print(f"    进度 {done}/{n_total}", flush=True)
+                    if device.type == "cuda":
+                        torch.cuda.empty_cache()
         if device.type == "cuda":
             torch.cuda.empty_cache()
 
@@ -337,10 +353,13 @@ def main():
     train_patch = tuple(int(x) for x in config.patch_size)
     print(f"训练 patch_size: {train_patch}")
 
-    checkpoint = torch.load(
-        os.path.join(model_folder, "fold_0", "checkpoint_final.pth"),
-        map_location="cpu", weights_only=False,
-    )
+    ckpt_final = os.path.join(model_folder, "fold_0", "checkpoint_final.pth")
+    ckpt_best = os.path.join(model_folder, "fold_0", "checkpoint_best.pth")
+    ckpt_path = ckpt_final if os.path.isfile(ckpt_final) else ckpt_best
+    if not os.path.isfile(ckpt_path):
+        raise FileNotFoundError(f"未找到权重: {ckpt_final} 或 {ckpt_best}")
+    print(f"权重: {ckpt_path}")
+    checkpoint = torch.load(ckpt_path, map_location="cpu", weights_only=False)
     network = get_network_from_plans(
         config.network_arch_class_name,
         config.network_arch_init_kwargs,
@@ -380,8 +399,14 @@ def main():
     pred_file = REPO_ROOT / "evaluation_results" / "predictions" / f"{case_id}.nii.gz"
     pred = np.rint(nib.load(str(pred_file)).get_fdata()).astype(np.int16)
     if pred.shape != data.shape:
-        ms = tuple(min(a, b) for a, b in zip(pred.shape, data.shape))
-        pred, data, seg = pred[:ms[0], :ms[1], :ms[2]], data[:ms[0], :ms[1], :ms[2]], seg[:ms[0], :ms[1], :ms[2]]
+        # 预测在原始影像空间 (常为 X,Y,Z)，预处理体积是 (Z,Y,X) 且已重采样，不能按轴裁切。
+        pred_zyx = np.transpose(pred, (2, 1, 0)) if pred.shape[2] == data.shape[0] else pred
+        if pred_zyx.shape != data.shape:
+            factors = [t / s for t, s in zip(data.shape, pred_zyx.shape)]
+            pred = np.rint(ndimage.zoom(pred_zyx, factors, order=0)).astype(np.int16)
+        else:
+            pred = pred_zyx.astype(np.int16)
+        print(f"预测已对齐到预处理空间: {pred.shape}")
 
     geom = choose_input_geometry(network, device, train_patch, data.shape)
     print(f"采用几何: {geom}")
