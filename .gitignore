@@ -122,5 +122,13 @@ ENV/
 
 !documentation/assets/scribble_example.png
 
+# Tech-scheme markdown figures (otherwise ignored by global *.png / *.jpg)
+!tmp/tech_scheme_figures/
+!tmp/tech_scheme_figures/**
+!tmp/tech_scheme_figures/**/*.png
+!tmp/tech_scheme_figures/**/*.jpg
+!tmp/tech_scheme_figures/**/*.jpeg
+!tmp/tech_scheme_figures/**/*.svg
+
 CLAUDE.md
 AGENTS.md
