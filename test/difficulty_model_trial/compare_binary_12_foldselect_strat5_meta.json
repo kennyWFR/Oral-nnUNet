@@ -1,0 +1,19 @@
+{
+  "task": "binary classification difficulty 1 vs 2 only",
+  "excluded_labels": [
+    3,
+    4,
+    5
+  ],
+  "n_splits": 5,
+  "positive_class_for_auc": 2,
+  "models": [
+    "ordinal_AT",
+    "binary_LR",
+    "RF",
+    "BalancedRF",
+    "ExtraTrees",
+    "XGBoost_reg",
+    "HistGBDT"
+  ]
+}

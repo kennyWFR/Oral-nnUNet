@@ -1,0 +1,765 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="494.28pt" height="242.6645pt" viewBox="0 0 494.28 242.6645" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-08-26T00:07:25.195009</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 242.6645 
+L 494.28 242.6645 
+L 494.28 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="table_1">
+    <g id="patch_2">
+     <path d="M 7.2 57.2285 
+L 87.18 57.2285 
+L 87.18 41.0285 
+L 7.2 41.0285 
+z
+" style="fill: #9ec9e2; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_1">
+     <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1b2a3a" x="47.19" y="51.331625" transform="rotate(-0 47.19 51.331625)">模型名称</text>
+    </g>
+    <g id="patch_3">
+     <path d="M 87.18 57.2285 
+L 167.16 57.2285 
+L 167.16 41.0285 
+L 87.18 41.0285 
+z
+" style="fill: #9ec9e2; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_2">
+     <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1b2a3a" x="127.17" y="51.331625" transform="rotate(-0 127.17 51.331625)">Macro-F1</text>
+    </g>
+    <g id="patch_4">
+     <path d="M 167.16 57.2285 
+L 247.14 57.2285 
+L 247.14 41.0285 
+L 167.16 41.0285 
+z
+" style="fill: #9ec9e2; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_3">
+     <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1b2a3a" x="207.15" y="51.331625" transform="rotate(-0 207.15 51.331625)">Micro-F1</text>
+    </g>
+    <g id="patch_5">
+     <path d="M 247.14 57.2285 
+L 327.12 57.2285 
+L 327.12 41.0285 
+L 247.14 41.0285 
+z
+" style="fill: #9ec9e2; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_4">
+     <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1b2a3a" x="287.13" y="51.331625" transform="rotate(-0 287.13 51.331625)">QWK</text>
+    </g>
+    <g id="patch_6">
+     <path d="M 327.12 57.2285 
+L 407.1 57.2285 
+L 407.1 41.0285 
+L 327.12 41.0285 
+z
+" style="fill: #9ec9e2; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_5">
+     <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1b2a3a" x="367.11" y="51.331625" transform="rotate(-0 367.11 51.331625)">Kappa</text>
+    </g>
+    <g id="patch_7">
+     <path d="M 407.1 57.2285 
+L 487.08 57.2285 
+L 487.08 41.0285 
+L 407.1 41.0285 
+z
+" style="fill: #9ec9e2; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_6">
+     <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1b2a3a" x="447.09" y="51.331625" transform="rotate(-0 447.09 51.331625)">组别</text>
+    </g>
+    <g id="patch_8">
+     <path d="M 7.2 73.4285 
+L 87.18 73.4285 
+L 87.18 57.2285 
+L 7.2 57.2285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="47.19" y="67.531625" transform="rotate(-0 47.19 67.531625)">RF</text>
+    </g>
+    <g id="patch_9">
+     <path d="M 87.18 73.4285 
+L 167.16 73.4285 
+L 167.16 57.2285 
+L 87.18 57.2285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="127.17" y="67.531625" transform="rotate(-0 127.17 67.531625)">1.000</text>
+    </g>
+    <g id="patch_10">
+     <path d="M 167.16 73.4285 
+L 247.14 73.4285 
+L 247.14 57.2285 
+L 167.16 57.2285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="207.15" y="67.531625" transform="rotate(-0 207.15 67.531625)">1.000</text>
+    </g>
+    <g id="patch_11">
+     <path d="M 247.14 73.4285 
+L 327.12 73.4285 
+L 327.12 57.2285 
+L 247.14 57.2285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_10">
+     <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="287.13" y="67.531625" transform="rotate(-0 287.13 67.531625)">1.000</text>
+    </g>
+    <g id="patch_12">
+     <path d="M 327.12 73.4285 
+L 407.1 73.4285 
+L 407.1 57.2285 
+L 327.12 57.2285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="367.11" y="67.531625" transform="rotate(-0 367.11 67.531625)">1.000</text>
+    </g>
+    <g id="patch_13">
+     <path d="M 407.1 73.4285 
+L 487.08 73.4285 
+L 487.08 57.2285 
+L 407.1 57.2285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="447.09" y="67.531625" transform="rotate(-0 447.09 67.531625)">训练集</text>
+    </g>
+    <g id="patch_14">
+     <path d="M 7.2 89.6285 
+L 87.18 89.6285 
+L 87.18 73.4285 
+L 7.2 73.4285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="47.19" y="83.731625" transform="rotate(-0 47.19 83.731625)">RF</text>
+    </g>
+    <g id="patch_15">
+     <path d="M 87.18 89.6285 
+L 167.16 89.6285 
+L 167.16 73.4285 
+L 87.18 73.4285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="127.17" y="83.731625" transform="rotate(-0 127.17 83.731625)">0.569</text>
+    </g>
+    <g id="patch_16">
+     <path d="M 167.16 89.6285 
+L 247.14 89.6285 
+L 247.14 73.4285 
+L 167.16 73.4285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="207.15" y="83.731625" transform="rotate(-0 207.15 83.731625)">0.604</text>
+    </g>
+    <g id="patch_17">
+     <path d="M 247.14 89.6285 
+L 327.12 89.6285 
+L 327.12 73.4285 
+L 247.14 73.4285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_16">
+     <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="287.13" y="83.731625" transform="rotate(-0 287.13 83.731625)">0.502</text>
+    </g>
+    <g id="patch_18">
+     <path d="M 327.12 89.6285 
+L 407.1 89.6285 
+L 407.1 73.4285 
+L 327.12 73.4285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="367.11" y="83.731625" transform="rotate(-0 367.11 83.731625)">0.392</text>
+    </g>
+    <g id="patch_19">
+     <path d="M 407.1 89.6285 
+L 487.08 89.6285 
+L 487.08 73.4285 
+L 407.1 73.4285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="447.09" y="83.731625" transform="rotate(-0 447.09 83.731625)">测试集</text>
+    </g>
+    <g id="patch_20">
+     <path d="M 7.2 105.8285 
+L 87.18 105.8285 
+L 87.18 89.6285 
+L 7.2 89.6285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="47.19" y="99.931625" transform="rotate(-0 47.19 99.931625)">BalancedRF</text>
+    </g>
+    <g id="patch_21">
+     <path d="M 87.18 105.8285 
+L 167.16 105.8285 
+L 167.16 89.6285 
+L 87.18 89.6285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="127.17" y="99.931625" transform="rotate(-0 127.17 99.931625)">0.905</text>
+    </g>
+    <g id="patch_22">
+     <path d="M 167.16 105.8285 
+L 247.14 105.8285 
+L 247.14 89.6285 
+L 167.16 89.6285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="207.15" y="99.931625" transform="rotate(-0 207.15 99.931625)">0.875</text>
+    </g>
+    <g id="patch_23">
+     <path d="M 247.14 105.8285 
+L 327.12 105.8285 
+L 327.12 89.6285 
+L 247.14 89.6285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_22">
+     <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="287.13" y="99.931625" transform="rotate(-0 287.13 99.931625)">0.918</text>
+    </g>
+    <g id="patch_24">
+     <path d="M 327.12 105.8285 
+L 407.1 105.8285 
+L 407.1 89.6285 
+L 327.12 89.6285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="367.11" y="99.931625" transform="rotate(-0 367.11 99.931625)">0.811</text>
+    </g>
+    <g id="patch_25">
+     <path d="M 407.1 105.8285 
+L 487.08 105.8285 
+L 487.08 89.6285 
+L 407.1 89.6285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_24">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="447.09" y="99.931625" transform="rotate(-0 447.09 99.931625)">训练集</text>
+    </g>
+    <g id="patch_26">
+     <path d="M 7.2 122.0285 
+L 87.18 122.0285 
+L 87.18 105.8285 
+L 7.2 105.8285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_25">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="47.19" y="116.131625" transform="rotate(-0 47.19 116.131625)">BalancedRF</text>
+    </g>
+    <g id="patch_27">
+     <path d="M 87.18 122.0285 
+L 167.16 122.0285 
+L 167.16 105.8285 
+L 87.18 105.8285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_26">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="127.17" y="116.131625" transform="rotate(-0 127.17 116.131625)">0.714</text>
+    </g>
+    <g id="patch_28">
+     <path d="M 167.16 122.0285 
+L 247.14 122.0285 
+L 247.14 105.8285 
+L 167.16 105.8285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_27">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="207.15" y="116.131625" transform="rotate(-0 207.15 116.131625)">0.717</text>
+    </g>
+    <g id="patch_29">
+     <path d="M 247.14 122.0285 
+L 327.12 122.0285 
+L 327.12 105.8285 
+L 247.14 105.8285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_28">
+     <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="287.13" y="116.131625" transform="rotate(-0 287.13 116.131625)">0.685</text>
+    </g>
+    <g id="patch_30">
+     <path d="M 327.12 122.0285 
+L 407.1 122.0285 
+L 407.1 105.8285 
+L 327.12 105.8285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_29">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="367.11" y="116.131625" transform="rotate(-0 367.11 116.131625)">0.578</text>
+    </g>
+    <g id="patch_31">
+     <path d="M 407.1 122.0285 
+L 487.08 122.0285 
+L 487.08 105.8285 
+L 407.1 105.8285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_30">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="447.09" y="116.131625" transform="rotate(-0 447.09 116.131625)">测试集</text>
+    </g>
+    <g id="patch_32">
+     <path d="M 7.2 138.2285 
+L 87.18 138.2285 
+L 87.18 122.0285 
+L 7.2 122.0285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_31">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="47.19" y="132.331625" transform="rotate(-0 47.19 132.331625)">XGBoost</text>
+    </g>
+    <g id="patch_33">
+     <path d="M 87.18 138.2285 
+L 167.16 138.2285 
+L 167.16 122.0285 
+L 87.18 122.0285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_32">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="127.17" y="132.331625" transform="rotate(-0 127.17 132.331625)">0.892</text>
+    </g>
+    <g id="patch_34">
+     <path d="M 167.16 138.2285 
+L 247.14 138.2285 
+L 247.14 122.0285 
+L 167.16 122.0285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_33">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="207.15" y="132.331625" transform="rotate(-0 207.15 132.331625)">0.843</text>
+    </g>
+    <g id="patch_35">
+     <path d="M 247.14 138.2285 
+L 327.12 138.2285 
+L 327.12 122.0285 
+L 247.14 122.0285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_34">
+     <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="287.13" y="132.331625" transform="rotate(-0 287.13 132.331625)">0.903</text>
+    </g>
+    <g id="patch_36">
+     <path d="M 327.12 138.2285 
+L 407.1 138.2285 
+L 407.1 122.0285 
+L 327.12 122.0285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_35">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="367.11" y="132.331625" transform="rotate(-0 367.11 132.331625)">0.762</text>
+    </g>
+    <g id="patch_37">
+     <path d="M 407.1 138.2285 
+L 487.08 138.2285 
+L 487.08 122.0285 
+L 407.1 122.0285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_36">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="447.09" y="132.331625" transform="rotate(-0 447.09 132.331625)">训练集</text>
+    </g>
+    <g id="patch_38">
+     <path d="M 7.2 154.4285 
+L 87.18 154.4285 
+L 87.18 138.2285 
+L 7.2 138.2285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_37">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="47.19" y="148.531625" transform="rotate(-0 47.19 148.531625)">XGBoost</text>
+    </g>
+    <g id="patch_39">
+     <path d="M 87.18 154.4285 
+L 167.16 154.4285 
+L 167.16 138.2285 
+L 87.18 138.2285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_38">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="127.17" y="148.531625" transform="rotate(-0 127.17 148.531625)">0.672</text>
+    </g>
+    <g id="patch_40">
+     <path d="M 167.16 154.4285 
+L 247.14 154.4285 
+L 247.14 138.2285 
+L 167.16 138.2285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_39">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="207.15" y="148.531625" transform="rotate(-0 207.15 148.531625)">0.641</text>
+    </g>
+    <g id="patch_41">
+     <path d="M 247.14 154.4285 
+L 327.12 154.4285 
+L 327.12 138.2285 
+L 247.14 138.2285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_40">
+     <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="287.13" y="148.531625" transform="rotate(-0 287.13 148.531625)">0.528</text>
+    </g>
+    <g id="patch_42">
+     <path d="M 327.12 154.4285 
+L 407.1 154.4285 
+L 407.1 138.2285 
+L 327.12 138.2285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_41">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="367.11" y="148.531625" transform="rotate(-0 367.11 148.531625)">0.452</text>
+    </g>
+    <g id="patch_43">
+     <path d="M 407.1 154.4285 
+L 487.08 154.4285 
+L 487.08 138.2285 
+L 407.1 138.2285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_42">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="447.09" y="148.531625" transform="rotate(-0 447.09 148.531625)">测试集</text>
+    </g>
+    <g id="patch_44">
+     <path d="M 7.2 170.6285 
+L 87.18 170.6285 
+L 87.18 154.4285 
+L 7.2 154.4285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_43">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="47.19" y="164.731625" transform="rotate(-0 47.19 164.731625)">SVM</text>
+    </g>
+    <g id="patch_45">
+     <path d="M 87.18 170.6285 
+L 167.16 170.6285 
+L 167.16 154.4285 
+L 87.18 154.4285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_44">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="127.17" y="164.731625" transform="rotate(-0 127.17 164.731625)">0.911</text>
+    </g>
+    <g id="patch_46">
+     <path d="M 167.16 170.6285 
+L 247.14 170.6285 
+L 247.14 154.4285 
+L 167.16 154.4285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_45">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="207.15" y="164.731625" transform="rotate(-0 207.15 164.731625)">0.868</text>
+    </g>
+    <g id="patch_47">
+     <path d="M 247.14 170.6285 
+L 327.12 170.6285 
+L 327.12 154.4285 
+L 247.14 154.4285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_46">
+     <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="287.13" y="164.731625" transform="rotate(-0 287.13 164.731625)">0.918</text>
+    </g>
+    <g id="patch_48">
+     <path d="M 327.12 170.6285 
+L 407.1 170.6285 
+L 407.1 154.4285 
+L 327.12 154.4285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_47">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="367.11" y="164.731625" transform="rotate(-0 367.11 164.731625)">0.800</text>
+    </g>
+    <g id="patch_49">
+     <path d="M 407.1 170.6285 
+L 487.08 170.6285 
+L 487.08 154.4285 
+L 407.1 154.4285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_48">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="447.09" y="164.731625" transform="rotate(-0 447.09 164.731625)">训练集</text>
+    </g>
+    <g id="patch_50">
+     <path d="M 7.2 186.8285 
+L 87.18 186.8285 
+L 87.18 170.6285 
+L 7.2 170.6285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_49">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="47.19" y="180.931625" transform="rotate(-0 47.19 180.931625)">SVM</text>
+    </g>
+    <g id="patch_51">
+     <path d="M 87.18 186.8285 
+L 167.16 186.8285 
+L 167.16 170.6285 
+L 87.18 170.6285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_50">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="127.17" y="180.931625" transform="rotate(-0 127.17 180.931625)">0.366</text>
+    </g>
+    <g id="patch_52">
+     <path d="M 167.16 186.8285 
+L 247.14 186.8285 
+L 247.14 170.6285 
+L 167.16 170.6285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_51">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="207.15" y="180.931625" transform="rotate(-0 207.15 180.931625)">0.453</text>
+    </g>
+    <g id="patch_53">
+     <path d="M 247.14 186.8285 
+L 327.12 186.8285 
+L 327.12 170.6285 
+L 247.14 170.6285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_52">
+     <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="287.13" y="180.931625" transform="rotate(-0 287.13 180.931625)">0.099</text>
+    </g>
+    <g id="patch_54">
+     <path d="M 327.12 186.8285 
+L 407.1 186.8285 
+L 407.1 170.6285 
+L 327.12 170.6285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_53">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="367.11" y="180.931625" transform="rotate(-0 367.11 180.931625)">0.150</text>
+    </g>
+    <g id="patch_55">
+     <path d="M 407.1 186.8285 
+L 487.08 186.8285 
+L 487.08 170.6285 
+L 407.1 170.6285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_54">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="447.09" y="180.931625" transform="rotate(-0 447.09 180.931625)">测试集</text>
+    </g>
+    <g id="patch_56">
+     <path d="M 7.2 203.0285 
+L 87.18 203.0285 
+L 87.18 186.8285 
+L 7.2 186.8285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_55">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="47.19" y="197.131625" transform="rotate(-0 47.19 197.131625)">HistGBDT</text>
+    </g>
+    <g id="patch_57">
+     <path d="M 87.18 203.0285 
+L 167.16 203.0285 
+L 167.16 186.8285 
+L 87.18 186.8285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_56">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="127.17" y="197.131625" transform="rotate(-0 127.17 197.131625)">1.000</text>
+    </g>
+    <g id="patch_58">
+     <path d="M 167.16 203.0285 
+L 247.14 203.0285 
+L 247.14 186.8285 
+L 167.16 186.8285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_57">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="207.15" y="197.131625" transform="rotate(-0 207.15 197.131625)">1.000</text>
+    </g>
+    <g id="patch_59">
+     <path d="M 247.14 203.0285 
+L 327.12 203.0285 
+L 327.12 186.8285 
+L 247.14 186.8285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_58">
+     <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="287.13" y="197.131625" transform="rotate(-0 287.13 197.131625)">1.000</text>
+    </g>
+    <g id="patch_60">
+     <path d="M 327.12 203.0285 
+L 407.1 203.0285 
+L 407.1 186.8285 
+L 327.12 186.8285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_59">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="367.11" y="197.131625" transform="rotate(-0 367.11 197.131625)">1.000</text>
+    </g>
+    <g id="patch_61">
+     <path d="M 407.1 203.0285 
+L 487.08 203.0285 
+L 487.08 186.8285 
+L 407.1 186.8285 
+z
+" style="fill: #f4f7fa; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_60">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="447.09" y="197.131625" transform="rotate(-0 447.09 197.131625)">训练集</text>
+    </g>
+    <g id="patch_62">
+     <path d="M 7.2 219.2285 
+L 87.18 219.2285 
+L 87.18 203.0285 
+L 7.2 203.0285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_61">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="47.19" y="213.331625" transform="rotate(-0 47.19 213.331625)">HistGBDT</text>
+    </g>
+    <g id="patch_63">
+     <path d="M 87.18 219.2285 
+L 167.16 219.2285 
+L 167.16 203.0285 
+L 87.18 203.0285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_62">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="127.17" y="213.331625" transform="rotate(-0 127.17 213.331625)">0.622</text>
+    </g>
+    <g id="patch_64">
+     <path d="M 167.16 219.2285 
+L 247.14 219.2285 
+L 247.14 203.0285 
+L 167.16 203.0285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_63">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="207.15" y="213.331625" transform="rotate(-0 207.15 213.331625)">0.604</text>
+    </g>
+    <g id="patch_65">
+     <path d="M 247.14 219.2285 
+L 327.12 219.2285 
+L 327.12 203.0285 
+L 247.14 203.0285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_64">
+     <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="287.13" y="213.331625" transform="rotate(-0 287.13 213.331625)">0.451</text>
+    </g>
+    <g id="patch_66">
+     <path d="M 327.12 219.2285 
+L 407.1 219.2285 
+L 407.1 203.0285 
+L 327.12 203.0285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_65">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="367.11" y="213.331625" transform="rotate(-0 367.11 213.331625)">0.361</text>
+    </g>
+    <g id="patch_67">
+     <path d="M 407.1 219.2285 
+L 487.08 219.2285 
+L 487.08 203.0285 
+L 407.1 203.0285 
+z
+" style="fill: #ffffff; stroke: #c5d0dc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_66">
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="447.09" y="213.331625" transform="rotate(-0 447.09 213.331625)">测试集</text>
+    </g>
+   </g>
+   <g id="text_67">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="247.14" y="16.7925" transform="rotate(-0 247.14 16.7925)">几何 + 影像组学 · 模型评估</text>
+   </g>
+  </g>
+ </g>
+</svg>

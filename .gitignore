@@ -130,5 +130,13 @@ ENV/
 !tmp/tech_scheme_figures/**/*.jpeg
 !tmp/tech_scheme_figures/**/*.svg
 
+# Difficulty-model tables/plots for portable replotting (no CT / no weights)
+!test/difficulty_model_trial/
+!test/difficulty_model_trial/**
+!test/difficulty_model_trial/**/*.png
+!test/difficulty_model_trial/**/*.jpg
+!test/difficulty_model_trial/**/*.jpeg
+!test/difficulty_model_trial/**/*.svg
+
 CLAUDE.md
 AGENTS.md

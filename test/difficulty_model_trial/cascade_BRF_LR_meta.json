@@ -1,0 +1,11 @@
+{
+  "stage1": "BalancedRF on T={1,2} vs other difficulty labels present",
+  "stage2": "LogisticRegression(class_weight=balanced) 1 vs 2, trained only on true 1/2 in fold",
+  "inference": "if stage1==T then stage2 else use stage1 numeric label",
+  "cv": "StratifiedKFold n=4 on raw difficulty, seed=42",
+  "feature_modes": [
+    "geo_rad_foldselect",
+    "geo_only"
+  ],
+  "note_label3": "If no single-stone label-3 cases, stage1 is effectively T/4/5"
+}

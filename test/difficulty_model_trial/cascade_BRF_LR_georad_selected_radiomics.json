@@ -1,0 +1,50 @@
+{
+  "fold_1": [
+    "wavelet-LLH_firstorder_90Percentile",
+    "wavelet-LHH_ngtdm_Busyness",
+    "wavelet-LHH_glszm_LargeAreaLowGrayLevelEmphasis",
+    "wavelet-LLH_glcm_ClusterProminence",
+    "wavelet-HHH_glcm_Contrast",
+    "wavelet-HLH_firstorder_Mean",
+    "log-sigma-5-0-mm-3D_firstorder_Maximum",
+    "wavelet-LLL_glszm_ZoneVariance",
+    "wavelet-LLH_glszm_GrayLevelVariance",
+    "wavelet-LLH_glcm_ClusterTendency"
+  ],
+  "fold_2": [
+    "wavelet-HHH_glcm_Contrast",
+    "wavelet-HHH_glcm_DifferenceAverage",
+    "wavelet-LLH_firstorder_Maximum",
+    "wavelet-LLH_glcm_DifferenceVariance",
+    "wavelet-LLH_ngtdm_Complexity",
+    "wavelet-HLH_ngtdm_Contrast",
+    "wavelet-LLH_glcm_Contrast",
+    "wavelet-HHH_glcm_InverseVariance",
+    "wavelet-LLH_firstorder_Range",
+    "wavelet-LLH_firstorder_90Percentile"
+  ],
+  "fold_3": [
+    "wavelet-LLH_gldm_SmallDependenceHighGrayLevelEmphasis",
+    "wavelet-LLH_glszm_GrayLevelVariance",
+    "wavelet-LLH_ngtdm_Complexity",
+    "wavelet-HLH_ngtdm_Contrast",
+    "original_glszm_SizeZoneNonUniformityNormalized",
+    "wavelet-LLH_glcm_JointAverage",
+    "wavelet-LLH_firstorder_Range",
+    "wavelet-LLH_glszm_SizeZoneNonUniformityNormalized",
+    "wavelet-HHH_glcm_Contrast",
+    "wavelet-LLH_glcm_ClusterProminence"
+  ],
+  "fold_4": [
+    "wavelet-HHH_glcm_Contrast",
+    "wavelet-HHL_gldm_DependenceVariance",
+    "wavelet-HHH_glrlm_ShortRunHighGrayLevelEmphasis",
+    "wavelet-HHL_glcm_ClusterShade",
+    "wavelet-HHH_gldm_SmallDependenceHighGrayLevelEmphasis",
+    "wavelet-HHH_glcm_Idm",
+    "wavelet-HLH_glcm_InverseVariance",
+    "wavelet-HHH_glcm_MCC",
+    "wavelet-HHH_gldm_SmallDependenceEmphasis",
+    "wavelet-HLH_ngtdm_Contrast"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "issue": "旧图 short_name 把 3 个 LoG firstorder_Maximum 都缩成同名，导致柱状图标签错位/合并错觉",
+  "fix_name_example": "log-sigma-5-0-mm-3D_firstorder_Maximum",
+  "overall_rank": 2,
+  "rank_within_radiomics": 1,
+  "explanation_zh": "在全部特征排序中该特征是第2；但旧堆叠图用缩短名后出现重名，视觉顺序与数值表不一致。新图使用唯一标签，并分面展示几何/组学：在仅组学排序中它是第1。"
+}

@@ -1,0 +1,36 @@
+{
+  "n_total": 53,
+  "n_train": 37,
+  "n_test": 16,
+  "n_geo": 24,
+  "n_rad_selected": 12,
+  "selected_radiomics": [
+    "log-sigma-4-0-mm-3D_firstorder_Maximum",
+    "wavelet-HLH_glcm_InverseVariance",
+    "log-sigma-2-0-mm-3D_glszm_LargeAreaHighGrayLevelEmphasis",
+    "wavelet-HHL_glszm_SmallAreaLowGrayLevelEmphasis",
+    "log-sigma-5-0-mm-3D_glszm_SmallAreaEmphasis",
+    "wavelet-LHH_glcm_ClusterShade",
+    "log-sigma-5-0-mm-3D_firstorder_Maximum",
+    "wavelet-HHL_glcm_Correlation",
+    "log-sigma-3-0-mm-3D_firstorder_Maximum",
+    "wavelet-HLH_glcm_ClusterShade",
+    "wavelet-HLH_firstorder_Mean",
+    "wavelet-HHL_glcm_MCC"
+  ],
+  "classes": [
+    1,
+    2,
+    4,
+    5
+  ],
+  "reference": "https://developer.volcengine.com/articles/7432210796618842162",
+  "model": "BalancedRandomForestClassifier",
+  "outputs": [
+    "shap_multiclass_stacked_bar.png",
+    "shap_overall_importance.png",
+    "shap_class_feature_heatmap.png",
+    "shap_summary_class_*.png",
+    "shap_mean_abs_by_class.csv"
+  ]
+}

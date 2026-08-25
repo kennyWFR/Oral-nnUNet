@@ -1,0 +1,18 @@
+{
+  "stage1_models": [
+    "BalancedRF",
+    "RF",
+    "ExtraTrees",
+    "multinomial_LR",
+    "ordinal_AT",
+    "XGBoost_reg",
+    "LGBM_reg",
+    "HistGBDT"
+  ],
+  "stage2": "LR 1vs2",
+  "cv": "StratifiedKFold(4)",
+  "feature_modes": [
+    "geo_only",
+    "geo_rad_foldselect"
+  ]
+}

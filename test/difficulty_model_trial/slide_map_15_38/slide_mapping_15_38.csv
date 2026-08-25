@@ -1,0 +1,25 @@
+﻿ref_slide,ref_content,stone_figure,stone_data,note
+15,材料与方法扉页,文字,—,对应
+16,研究对象,s16_cohort_funnel.png,s16_cohort_funnel.csv,替换
+17,技术路线,s17_tech_route.png,—,对应
+18,ROI分割,fig_dice_validation.png(上游),upstream_metrics,替换+上游
+19,特征提取,s19_feature_extraction_overview.png,s19_*.csv,对应
+20,特征筛选,s20_selection_funnel.png,s20_selection_funnel.csv,mRMR替换LASSO
+21,模型构建,s21_model_zoo.png,—,对应
+22,超参表,见Markdown表格,—,替换
+23,组学+临床,s33_34_feature_ablation.png,s33_ablation.csv,"无临床,消融替代"
+24,临床应用方法,s24_eval_framework_replacement.png,—,不报告校准/DCA
+25,统计分析,见Markdown,—,替换
+26,主要结果扉页,文字,—,对应
+27,基线特征,s27_label_baseline.png; s27_label_table.png,s27_baseline_labels.csv,替换人口学
+28,组学特征占比,s28_radiomics_composition.png,s28_feature_class_table.csv,严格对应
+29,概述+tSNE,s29_tsne_and_compression.png,s29_tsne_coords.csv,对应
+30,LASSO筛选,s30_mrmr_selection_importance.png,s30_mrmr_frequency.csv,mRMR替换
+31,模型评估,s31_32_main_model_eval.png,s31_metrics.csv,OOF替换train/test
+32,AUC等,s32_model_comparison_qwk.png,s32_model_comparison.csv,QWK替换AUC
+33,临床模型,s33_34_feature_ablation.png,s33_ablation.csv,替换
+34,临床相关,s33_34_feature_ablation.png,s33_ablation.csv,替换
+35,AUC比较,s35_36_recall_heatmap.png,s35_recall_by_model.csv,替换
+36,AUC图,s35_36_recall_heatmap.png,s35_recall_by_model.csv,替换
+37,校准/DCA,s37_38_clinical_replacement.png,—,替换
+38,诺模图,s37_38_clinical_replacement.png,—,替换

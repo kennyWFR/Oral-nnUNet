@@ -1,0 +1,33 @@
+{
+  "n_configs": 136,
+  "n_samples": 53,
+  "current_config": "spearman_decorr|CURRENT_k10_th0.95",
+  "current_oof_qwk": 0.65058986814712,
+  "best_config": "mrmr|fcq|k12|top100|nodecorr|th0.95",
+  "best_family": "mrmr",
+  "best_oof_qwk": 0.6851851851851851,
+  "best_oof_accuracy": 0.7169811320754716,
+  "delta_qwk_vs_current": 0.034595317038065065,
+  "recommend": "mrmr|fcq|k12|top100|nodecorr|th0.95",
+  "elapsed_total_sec": 835.8,
+  "family_best": [
+    {
+      "family": "lasso",
+      "config": "lasso|k8|top200|decorr40|Cs_wide_neg4_2",
+      "oof_qwk": 0.6553730321697467,
+      "oof_accuracy": 0.660377358490566
+    },
+    {
+      "family": "mrmr",
+      "config": "mrmr|fcq|k12|top100|nodecorr|th0.95",
+      "oof_qwk": 0.6851851851851851,
+      "oof_accuracy": 0.7169811320754716
+    },
+    {
+      "family": "spearman_decorr",
+      "config": "spearman_decorr|k15|th0.90",
+      "oof_qwk": 0.680006900120752,
+      "oof_accuracy": 0.6981132075471698
+    }
+  ]
+}

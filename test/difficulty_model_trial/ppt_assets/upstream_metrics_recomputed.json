@@ -1,0 +1,34 @@
+{
+  "segmentation": {
+    "source": "nnUNet fold_0 validation/summary.json",
+    "n_val_cases": 13,
+    "Dice_stone_mean": 0.8549385304222378,
+    "Dice_stone_std": 0.13721723381520168,
+    "Dice_stone_median": 0.9070663811563169,
+    "Dice_gland_mean": 0.8727514558764505,
+    "Dice_gland_std": 0.07186421683759454,
+    "Dice_gland_median": 0.9053201570326249,
+    "official_mean_label1": 0.8549385304222378,
+    "official_mean_label2": 0.8727514558764505
+  },
+  "landmark": {
+    "source": "C:\\Users\\Junbo\\PycharmProjects\\Medical-Detection3d-Toolkit\\detection3d\\saves\\results\\val_strategy2_eval.csv",
+    "strategy": "peak_cc_centroid (strategy2)",
+    "labels": {
+      "A": "左下颌角",
+      "B": "右下颌角",
+      "C": "颏点"
+    },
+    "n_val_cases": 4,
+    "err_A_mm_mean": 3.9032500000000003,
+    "err_A_mm_median": 3.2412,
+    "err_A_mm_std": 2.452016750214675,
+    "err_B_mm_mean": 2.6868749999999997,
+    "err_B_mm_median": 2.78665,
+    "err_B_mm_std": 0.5726471477562194,
+    "err_C_mm_mean": 2.376275,
+    "err_C_mm_median": 2.4432,
+    "err_C_mm_std": 0.5898552216434131,
+    "genial_spine": "待补（尚未纳入本验证集系统评估）"
+  }
+}

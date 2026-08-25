@@ -1,0 +1,74 @@
+[
+  {
+    "fold": 1,
+    "n_feat": 12,
+    "radiomics": [
+      "wavelet-HHL_glcm_MCC",
+      "log-sigma-4-0-mm-3D_firstorder_Minimum",
+      "wavelet-LHH_ngtdm_Busyness",
+      "log-sigma-2-0-mm-3D_glszm_SmallAreaLowGrayLevelEmphasis",
+      "log-sigma-1-0-mm-3D_ngtdm_Busyness",
+      "log-sigma-4-0-mm-3D_glszm_SmallAreaLowGrayLevelEmphasis",
+      "wavelet-HLL_glszm_LargeAreaEmphasis",
+      "wavelet-HLH_firstorder_Mean",
+      "log-sigma-4-0-mm-3D_firstorder_Maximum",
+      "wavelet-HHL_ngtdm_Strength",
+      "log-sigma-2-0-mm-3D_glszm_LargeAreaHighGrayLevelEmphasis",
+      "wavelet-HHL_glszm_SmallAreaEmphasis"
+    ]
+  },
+  {
+    "fold": 2,
+    "n_feat": 12,
+    "radiomics": [
+      "log-sigma-2-0-mm-3D_firstorder_Skewness",
+      "wavelet-HHL_glcm_MCC",
+      "wavelet-LLH_glcm_Imc2",
+      "wavelet-HLH_glrlm_RunLengthNonUniformityNormalized",
+      "wavelet-HHH_glcm_Correlation",
+      "log-sigma-5-0-mm-3D_glcm_ClusterShade",
+      "log-sigma-2-0-mm-3D_glszm_LargeAreaHighGrayLevelEmphasis",
+      "wavelet-HHH_firstorder_Median",
+      "log-sigma-3-0-mm-3D_firstorder_Maximum",
+      "log-sigma-1-0-mm-3D_glszm_LargeAreaLowGrayLevelEmphasis",
+      "wavelet-LHH_ngtdm_Contrast",
+      "wavelet-HHL_glszm_SmallAreaLowGrayLevelEmphasis"
+    ]
+  },
+  {
+    "fold": 3,
+    "n_feat": 12,
+    "radiomics": [
+      "log-sigma-4-0-mm-3D_firstorder_Maximum",
+      "wavelet-HHL_glcm_MCC",
+      "wavelet-HLH_glcm_ClusterShade",
+      "wavelet-HHL_glszm_SmallAreaEmphasis",
+      "wavelet-LLH_glszm_LargeAreaHighGrayLevelEmphasis",
+      "log-sigma-3-0-mm-3D_glcm_Imc1",
+      "wavelet-HLH_ngtdm_Contrast",
+      "wavelet-HHL_glszm_SmallAreaLowGrayLevelEmphasis",
+      "wavelet-HHL_glcm_InverseVariance",
+      "log-sigma-2-0-mm-3D_glszm_LargeAreaHighGrayLevelEmphasis",
+      "wavelet-LHH_glcm_MCC",
+      "wavelet-HHH_gldm_SmallDependenceEmphasis"
+    ]
+  },
+  {
+    "fold": 4,
+    "n_feat": 12,
+    "radiomics": [
+      "wavelet-HLH_firstorder_Mean",
+      "log-sigma-2-0-mm-3D_firstorder_Skewness",
+      "wavelet-HHH_glcm_MCC",
+      "wavelet-HHL_glszm_LargeAreaEmphasis",
+      "wavelet-HHH_firstorder_Median",
+      "log-sigma-3-0-mm-3D_firstorder_Maximum",
+      "wavelet-LHH_ngtdm_Contrast",
+      "wavelet-HHL_glcm_ClusterShade",
+      "wavelet-LLH_glrlm_HighGrayLevelRunEmphasis",
+      "log-sigma-4-0-mm-3D_firstorder_Maximum",
+      "wavelet-HLH_glcm_InverseVariance",
+      "wavelet-HHL_glcm_Imc1"
+    ]
+  }
+]

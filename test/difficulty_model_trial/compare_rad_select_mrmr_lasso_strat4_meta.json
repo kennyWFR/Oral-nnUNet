@@ -1,0 +1,19 @@
+{
+  "protocol": "BalancedRF + geometry + fold-wise radiomics selection; StratifiedKFold(4)",
+  "primary_metric": "oof_qwk",
+  "methods": [
+    "spearman_decorr",
+    "mrmr",
+    "lasso",
+    "spearman_mrmr",
+    "spearman_lasso"
+  ],
+  "notes": {
+    "spearman_decorr": "current baseline",
+    "mrmr": "mRMR-FCD with |Spearman| relevance",
+    "lasso": "Spearman top200 then L1 multinomial LogisticRegressionCV",
+    "spearman_mrmr": "top200 -> decorr<=50 -> mRMR",
+    "spearman_lasso": "top200 -> decorr<=50 -> LASSO",
+    "no_binary_1vs2": true
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "meaning_of_convergence": "BalancedRF has no gradient loss; 'converged' means OOF metrics stabilize as n_estimators increases (ensemble variance saturates).",
+  "n_estimators_curve": [
+    {
+      "accuracy": 0.6037735849056604,
+      "qwk": 0.45122615803814714,
+      "macro_f1": 0.583223116733755,
+      "n_estimators": 50,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "acc_delta_vs_1000": -0.09433962264150941,
+      "qwk_delta_vs_1000": -0.16694288079509834
+    },
+    {
+      "accuracy": 0.6226415094339622,
+      "qwk": 0.5369196505053966,
+      "macro_f1": 0.5987179487179487,
+      "n_estimators": 100,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "acc_delta_vs_1000": -0.07547169811320753,
+      "qwk_delta_vs_1000": -0.08124938832784889
+    },
+    {
+      "accuracy": 0.660377358490566,
+      "qwk": 0.5889990982867448,
+      "macro_f1": 0.6428933874586049,
+      "n_estimators": 200,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "acc_delta_vs_1000": -0.037735849056603765,
+      "qwk_delta_vs_1000": -0.029169940546500683
+    },
+    {
+      "accuracy": 0.6792452830188679,
+      "qwk": 0.5961538461538461,
+      "macro_f1": 0.655648591174907,
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "acc_delta_vs_1000": -0.018867924528301883,
+      "qwk_delta_vs_1000": -0.02201519267939933
+    },
+    {
+      "accuracy": 0.6981132075471698,
+      "qwk": 0.65058986814712,
+      "macro_f1": 0.6891177891177892,
+      "n_estimators": 500,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "acc_delta_vs_1000": 0.0,
+      "qwk_delta_vs_1000": 0.03242082931387458
+    },
+    {
+      "accuracy": 0.6981132075471698,
+      "qwk": 0.6181690388332455,
+      "macro_f1": 0.702676563202879,
+      "n_estimators": 800,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "acc_delta_vs_1000": 0.0,
+      "qwk_delta_vs_1000": 0.0
+    },
+    {
+      "accuracy": 0.6981132075471698,
+      "qwk": 0.6181690388332455,
+      "macro_f1": 0.702676563202879,
+      "n_estimators": 1000,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "acc_delta_vs_1000": 0.0,
+      "qwk_delta_vs_1000": 0.0
+    }
+  ],
+  "stability_n_ge_500": {
+    "acc_range": 0.0,
+    "qwk_range": 0.03242082931387458,
+    "acc_std": 0.0,
+    "qwk_std": 0.018718174531716397
+  },
+  "best_grid_top5": [
+    {
+      "accuracy": 0.6981132075471698,
+      "qwk": 0.65058986814712,
+      "macro_f1": 0.6891177891177892,
+      "n_estimators": 500,
+      "max_depth": NaN,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt"
+    },
+    {
+      "accuracy": 0.6981132075471698,
+      "qwk": 0.65058986814712,
+      "macro_f1": 0.6891177891177892,
+      "n_estimators": 500,
+      "max_depth": NaN,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt"
+    },
+    {
+      "accuracy": 0.6981132075471698,
+      "qwk": 0.65058986814712,
+      "macro_f1": 0.6891177891177892,
+      "n_estimators": 500,
+      "max_depth": 4.0,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt"
+    },
+    {
+      "accuracy": 0.6981132075471698,
+      "qwk": 0.65058986814712,
+      "macro_f1": 0.6891177891177892,
+      "n_estimators": 500,
+      "max_depth": 4.0,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt"
+    },
+    {
+      "accuracy": 0.6981132075471698,
+      "qwk": 0.65058986814712,
+      "macro_f1": 0.6891177891177892,
+      "n_estimators": 500,
+      "max_depth": 6.0,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt"
+    }
+  ],
+  "baseline_used_previously": {
+    "n_estimators": 500,
+    "max_depth": null,
+    "min_samples_leaf": 1,
+    "max_features": "sqrt"
+  }
+}

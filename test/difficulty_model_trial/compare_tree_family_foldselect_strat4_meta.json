@@ -1,0 +1,16 @@
+{
+  "protocol": "geometry + fold-wise radiomics selection; StratifiedKFold(4)",
+  "models": [
+    "RF",
+    "ExtraTrees",
+    "LGBM_reg",
+    "XGBoost_reg",
+    "HistGBDT",
+    "BalancedRF"
+  ],
+  "notes": {
+    "LGBM_reg/XGBoost_reg": "shallow trees + L1/L2 + subsample",
+    "BalancedRF": "imblearn BalancedRandomForestClassifier",
+    "HistGBDT": "balanced sample_weight"
+  }
+}

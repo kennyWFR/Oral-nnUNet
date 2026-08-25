@@ -1,0 +1,4 @@
+方案,模型,终点,n,n_high,Brier,multiclass_Brier,HL_statistic,HL_df,HL_bins,HL_p,calibration_slope,calibration_intercept
+仅几何特征,BalancedRF,难度4/5 vs 1/2,53,10,0.1183,0.5435,16.8327,3,5,0.0008,1.5612,-0.3770
+仅影像组学特征,BalancedRF,难度4/5 vs 1/2,53,10,0.1807,0.6435,11.0304,3,5,0.0116,0.7143,-0.0902
+几何+组学混合特征,BalancedRF,难度4/5 vs 1/2,53,10,0.1247,0.5510,14.2268,3,5,0.0026,1.7910,-0.4542

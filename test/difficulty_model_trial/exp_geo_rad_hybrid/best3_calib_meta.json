@@ -1,0 +1,8 @@
+{
+  "best_model": "BalancedRF",
+  "endpoint": "binary collapse of ordinal difficulty: {4,5} vs {1,2}",
+  "risk": "P(class=4)+P(class=5) from OOF BalancedRF",
+  "hl_bins": 5,
+  "note": "n=53 and only 10 high-difficulty cases; HL is underpowered and bin-dependent.",
+  "split": "难度评分文件有 80 条标签，但几何+组学齐全可入模 n=53，类别分布 {1: 26, 2: 17, 4: 4, 5: 6}。最少一类仅 4 例，分层 5 折无法保证每折都有该类，因此改为分层 4 折 OOF。"
+}

@@ -1,0 +1,19 @@
+{
+  "difficulty_file": "C:\\Users\\Junbo\\PycharmProjects\\nnUNet\\asset\\难度评分",
+  "n_scores_in_file": 80,
+  "n_modeling": 53,
+  "class_counts": {
+    "1": 26,
+    "2": 17,
+    "4": 4,
+    "5": 6
+  },
+  "cv": "StratifiedKFold n=4 seed=42",
+  "feature_protocol": "geometry(24) + radiomics selected on FULL modeling set then CV",
+  "models": [
+    "ordinal_AT",
+    "multinomial_LR",
+    "RF",
+    "GBDT_LGBM"
+  ]
+}

@@ -1,0 +1,16 @@
+﻿feature,n_folds
+wavelet-HHL_glcm_MCC,3
+log-sigma-4-0-mm-3D_firstorder_Maximum,3
+log-sigma-2-0-mm-3D_glszm_LargeAreaHighGrayLevelEmphasis,3
+wavelet-HLH_firstorder_Mean,2
+wavelet-HHL_glszm_SmallAreaEmphasis,2
+log-sigma-2-0-mm-3D_firstorder_Skewness,2
+wavelet-HHH_firstorder_Median,2
+log-sigma-3-0-mm-3D_firstorder_Maximum,2
+wavelet-LHH_ngtdm_Contrast,2
+wavelet-HHL_glszm_SmallAreaLowGrayLevelEmphasis,2
+log-sigma-4-0-mm-3D_firstorder_Minimum,1
+wavelet-LHH_ngtdm_Busyness,1
+log-sigma-2-0-mm-3D_glszm_SmallAreaLowGrayLevelEmphasis,1
+log-sigma-1-0-mm-3D_ngtdm_Busyness,1
+log-sigma-4-0-mm-3D_glszm_SmallAreaLowGrayLevelEmphasis,1
