@@ -1,0 +1,8 @@
+﻿feature_class,特征组别,English,数量,占比%
+firstorder,一阶特征,First-order features,252,19.1
+glcm,灰度共生矩阵特征,"Gray Level Co-occurrence Matrix, GLCM",336,25.5
+gldm,灰度依赖矩阵特征,"Gray Level Dependence Matrix, GLDM",196,14.9
+glrlm,灰度游程矩阵特征,"Gray Level Run Length Matrix, GLRLM",224,17.0
+glszm,灰度级大小区域矩阵特征,"Gray Level Size Zone Matrix, GLSZM",224,17.0
+ngtdm,相邻灰度差矩阵特征,"Neighbouring Gray Tone Difference Matrix, NGTDM",70,5.3
+shape,形状特征,Shape features,14,1.1

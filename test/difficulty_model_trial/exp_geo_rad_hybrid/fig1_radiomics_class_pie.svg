@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="320.161763pt" height="333.3685pt" viewBox="0 0 320.161763 333.3685" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-08-26T00:58:53.495846</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 333.3685 
+L 320.161763 333.3685 
+L 320.161763 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 156.888 56.7301 
+C 140.825742 56.7301 124.926448 59.961774 110.138732 66.232306 
+C 95.351015 72.502839 81.974942 81.684993 70.808582 93.230923 
+C 59.642221 104.776854 50.912154 118.452278 45.139253 133.441265 
+C 39.366351 148.430252 36.667754 164.428654 37.204472 180.481942 
+L 156.888 176.4805 
+z
+" style="fill: #ff7f0e; stroke: #ffffff; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 37.204473 180.481948 
+C 38.012872 204.661192 46.129878 228.037112 60.480519 247.513978 
+C 74.83116 266.990844 94.752711 281.669162 117.606856 289.604992 
+L 156.888 176.4805 
+z
+" style="fill: #1f77b4; stroke: #ffffff; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 117.606856 289.604992 
+C 137.890221 296.648155 159.699397 298.10811 180.740548 293.831319 
+C 201.781698 289.554528 221.290359 279.696364 237.21468 265.293689 
+L 156.888 176.4805 
+z
+" style="fill: #d62728; stroke: #ffffff; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 237.21468 265.293689 
+C 253.139009 250.891007 264.900428 232.467049 271.261893 211.959652 
+C 277.623357 191.452255 278.353742 169.606502 273.376252 148.719998 
+L 156.888 176.4805 
+z
+" style="fill: #9467bd; stroke: #ffffff; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 273.376252 148.719998 
+C 269.026921 130.469387 260.448757 113.493757 248.335678 99.166335 
+C 236.2226 84.838912 220.910299 73.556717 203.637342 66.232336 
+L 156.888 176.4805 
+z
+" style="fill: #2ca02c; stroke: #ffffff; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 203.637342 66.232336 
+C 197.49272 63.626791 191.141013 61.539497 184.648608 59.992277 
+C 178.156201 58.445056 171.545799 57.443311 164.886481 56.99752 
+L 156.888 176.4805 
+z
+" style="fill: #8c564b; stroke: #ffffff; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 164.886481 56.99752 
+C 163.555359 56.908414 162.222811 56.841555 160.889454 56.796973 
+C 159.556098 56.752391 158.222118 56.7301 156.888017 56.7301 
+L 156.888 176.4805 
+z
+" style="fill: #e377c2; stroke: #ffffff; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="text_1">
+    <text style="font-size: 10px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="60.479052" y="85.965973" transform="rotate(-0 60.479052 85.965973)">glcm</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="103.518761" y="127.344278" transform="rotate(-0 103.518761 127.344278)">25.5%</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="48.911638" y="258.791932" transform="rotate(-0 48.911638 258.791932)">一阶特性</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="97.115371" y="222.999789" transform="rotate(-0 97.115371 222.999789)">19.1%</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="183.602853" y="310.638415" transform="rotate(-0 183.602853 310.638415)">glrlm</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="171.676579" y="251.716522" transform="rotate(-0 171.676579 251.716522)">17.0%</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="284.986763" y="218.942152" transform="rotate(-0 284.986763 218.942152)">glszm</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="227.799815" y="200.956091" transform="rotate(-0 227.799815 200.956091)">17.0%</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="259.309442" y="92.613683" transform="rotate(-0 259.309442 92.613683)">gldm</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="213.585584" y="131.02426" transform="rotate(-0 213.585584 131.02426)">14.9%</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="187.97982" y="48.738672" transform="rotate(-0 187.97982 48.738672)">ngtdm</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="174.099543" y="106.736307" transform="rotate(-0 174.099543 106.736307)">5.3%</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="161.369565" y="45.188854" transform="rotate(-0 161.369565 45.188854)">形状</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="159.368866" y="104.755228" transform="rotate(-0 159.368866 104.755228)">1.1%</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei', 'SimHei', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="156.888" y="16.7925" transform="rotate(-0 156.888 16.7925)">未筛选影像组学特征类别构成（n=1316）</text>
+   </g>
+  </g>
+ </g>
+</svg>
