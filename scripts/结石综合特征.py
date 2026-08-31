@@ -43,7 +43,6 @@ DEFAULT_OUTPUT_CSV = REPO_ROOT / "test" / "stone_features_combined.csv"
 
 STONE_LABEL = 1
 GLAND_LABEL = 2
-OUTER_DISTANCE = -1.0
 ADJACENT_VOXELS = 2
 MIN_GLAND_VOXELS = 10000
 
@@ -77,6 +76,12 @@ CSV_FIELDNAMES = [
     "foot_to_left_mm",
     "foot_to_right_mm",
     "foot_lr_mid_offset_ratio",
+    "dist_to_skin_mm",
+    "dist_to_oral_air_mm",
+    "dist_to_any_air_mm",
+    "height_along_s_mm",
+    "anterior_along_ap_mm",
+    "lateral_from_midline_mm",
     "centroid_x",
     "centroid_y",
     "centroid_z",
@@ -99,6 +104,7 @@ _geom_mod = _import_script("stone_geometry", "结石几何特征.py")
 _ext_mod = _import_script("stone_extraction", "结石取出距离.py")
 _lr_mod = _import_script("stone_lr", "结石质心下颌连线距离.py")
 _vert_mod = _import_script("stone_vertical", "结石质心垂直距离.py")
+_palp_mod = _import_script("stone_palpation", "结石扪及深度.py")
 
 
 def load_landmark_order(path: Path) -> list[str]:
@@ -169,6 +175,15 @@ def analyze_case(label_path: Path) -> list[dict]:
     right_w = _lr_mod.voxels_to_world(affine, right)[0]
     lr_line_distance_mm, _, _ = _lr_mod.project_to_lr_line(left_w, left_w, right_w)
 
+    palp_maps = None
+    ct_path = _palp_mod.find_ct_path(case_id)
+    if ct_path is not None:
+        ct_img = nib.load(str(ct_path))
+        if ct_img.shape[:3] == img.shape[:3]:
+            ct = np.asarray(ct_img.get_fdata(), dtype=np.float32)
+            first_centroid = np.argwhere(stone_labeled == 1).astype(np.float64).mean(axis=0)
+            palp_maps = _palp_mod.build_air_maps(ct, affine, left, right, chin, first_centroid)
+
     rows: list[dict] = []
     for sid in range(1, num_stones + 1):
         stone_mask = stone_labeled == sid
@@ -192,7 +207,9 @@ def analyze_case(label_path: Path) -> list[dict]:
                 closest_min, closest_max = mn, mx
 
         if relation == "outer":
-            extraction_distance = OUTER_DISTANCE
+            extraction_distance = _ext_mod.outer_cavity_plane_distance_mm(
+                affine, centroid, left, right, chin
+            )
         elif relation == "intersect":
             extraction_distance = 0.0
         else:
@@ -205,7 +222,7 @@ def analyze_case(label_path: Path) -> list[dict]:
             extraction_distance = (
                 float("nan")
                 if not mas_points
-                else _ext_mod.min_distance_mm(centroid, np.vstack(mas_points), affine)
+                else -_ext_mod.min_distance_mm(centroid, np.vstack(mas_points), affine)
             )
 
         vertical_distance = _vert_mod.signed_vertical_distance_mm(
@@ -217,6 +234,12 @@ def analyze_case(label_path: Path) -> list[dict]:
         mid_offset = _lr_mod.foot_lr_mid_offset_ratio(
             lr_line_distance_mm, foot_to_left_mm, foot_to_right_mm
         )
+        if palp_maps is None:
+            palp = _palp_mod.empty_palpation()
+            palp.update(_palp_mod.local_position_features(affine, centroid, left, right, chin))
+        else:
+            palp = _palp_mod.palpation_at_centroid(palp_maps, centroid, affine, left, right, chin)
+        palp = {k: (round(v, 3) if np.isfinite(v) else float("nan")) for k, v in palp.items()}
 
         rows.append(
             {
@@ -233,6 +256,7 @@ def analyze_case(label_path: Path) -> list[dict]:
                 "foot_to_left_mm": round(foot_to_left_mm, 3),
                 "foot_to_right_mm": round(foot_to_right_mm, 3),
                 "foot_lr_mid_offset_ratio": round(mid_offset, 4),
+                **palp,
                 "centroid_x": round(float(centroid[0]), 2),
                 "centroid_y": round(float(centroid[1]), 2),
                 "centroid_z": round(float(centroid[2]), 2),

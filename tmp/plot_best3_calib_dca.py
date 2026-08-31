@@ -203,7 +203,7 @@ def plot_table(rows, out: Path):
             cell_obj.set_facecolor("#f2f2f2")
         else:
             cell_obj.set_facecolor("#ffffff")
-        if col == 3 and row > 0:
+        if col == 1 and row > 0:
             cell_obj.set_text_props(weight="bold")
     savefig(fig, out)
 

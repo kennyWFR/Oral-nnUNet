@@ -64,15 +64,65 @@ def read_case_ids() -> list[str]:
     return [r["case_id"].strip() for r in rows if r.get("case_id")]
 
 
+def existing_ok_ids() -> set[str]:
+    if not RAD_CSV.exists():
+        return set()
+    with RAD_CSV.open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    out = set()
+    for r in rows:
+        if r.get("radiomics_status") != "ok":
+            continue
+        cid = (r.get("case_id") or "").strip()
+        if not cid:
+            img = (r.get("image_id") or "").strip()
+            cid = img.replace("image_", "") if img.startswith("image_") else img
+        if cid:
+            out.add(cid)
+    return out
+
+
+def load_existing_rows() -> tuple[list[dict], list[str]]:
+    if not RAD_CSV.exists():
+        return [], []
+    with RAD_CSV.open(encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        fieldnames = list(reader.fieldnames or [])
+        rows = list(reader)
+    feat = [c for c in fieldnames if c not in rad_mod_meta()]
+    return rows, feat
+
+
+def rad_mod_meta() -> set[str]:
+    return {
+        "image_id",
+        "stone_id",
+        "stone_count_in_image",
+        "centroid_i",
+        "centroid_j",
+        "centroid_k",
+        "volume_voxels",
+        "radiomics_status",
+        "case_id",
+    }
+
+
 def main():
+    only_missing = "--only-missing" in sys.argv
     rad_mod = load_rad_mod()
     extractor = rad_mod.build_extractor()
     image_index = build_image_index()
     case_ids = read_case_ids()
-    print(f"待提取组学病例: {len(case_ids)}", flush=True)
+    existing_rows, existing_feat = load_existing_rows() if only_missing else ([], [])
+    if only_missing:
+        done = existing_ok_ids()
+        case_ids = [c for c in case_ids if c not in done]
+        print(f"已有组学 ok={len(done)}，本次补提 {len(case_ids)}", flush=True)
+    else:
+        print(f"待提取组学病例: {len(case_ids)}", flush=True)
 
-    all_rows: list[dict] = []
-    all_feat: list[str] = []
+    all_rows: list[dict] = list(existing_rows) if only_missing else []
+    all_feat: list[str] = list(existing_feat)
     failures: list[dict] = []
 
     for i, cid in enumerate(case_ids, start=1):

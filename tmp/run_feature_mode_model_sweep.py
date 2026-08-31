@@ -32,7 +32,7 @@ from matplotlib import font_manager
 from scipy.stats import spearmanr
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.impute import SimpleImputer
-from sklearn.metrics import cohen_kappa_score, f1_score
+from sklearn.metrics import cohen_kappa_score, confusion_matrix, f1_score
 from sklearn.model_selection import StratifiedKFold
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
@@ -281,7 +281,7 @@ def choose_n_splits(y: np.ndarray) -> tuple[int, str]:
     if min_n >= REQUESTED_FOLDS:
         return REQUESTED_FOLDS, f"分层 {REQUESTED_FOLDS} 折"
     note = (
-        f"难度评分文件有 80 条标签，但几何+组学齐全可入模 n={len(y)}，"
+        f"几何+组学齐全可入模 n={len(y)}，"
         f"类别分布 {counts.sort_index().to_dict()}。"
         f"最少一类仅 {min_n} 例，分层 {REQUESTED_FOLDS} 折无法保证每折都有该类，"
         f"因此改为分层 {min_n} 折 OOF。"
@@ -377,7 +377,7 @@ def plot_table(df_train: pd.DataFrame, df_test: pd.DataFrame, title: str, out: P
     table.auto_set_font_size(False)
     table.set_fontsize(8)
     table.scale(1.0, 1.35)
-    qwk_col = 1 + METRIC_ORDER.index("QWK")
+    f1_col = 1 + METRIC_ORDER.index("Macro-F1")
     for (row, col), cell_obj in table.get_celld().items():
         cell_obj.set_edgecolor("#c5d0dc")
         if row == 0:
@@ -387,9 +387,45 @@ def plot_table(df_train: pd.DataFrame, df_test: pd.DataFrame, title: str, out: P
             cell_obj.set_facecolor("#f4f7fa")
         else:
             cell_obj.set_facecolor("white")
-        if col == qwk_col and row > 0:
+        if col == f1_col and row > 0:
             cell_obj.set_text_props(weight="bold")
     savefig(fig, out)
+
+
+def plot_confusion(y_true, y_pred, class_labels, title: str, out: Path, n: int):
+    labels = list(class_labels)
+    cm = confusion_matrix(y_true, y_pred, labels=labels)
+    row_sum = cm.sum(axis=1, keepdims=True)
+    row_norm = np.divide(cm, row_sum, out=np.zeros_like(cm, dtype=float), where=row_sum != 0)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.4))
+    panels = (
+        (axes[0], cm.astype(float), "counts", True),
+        (axes[1], row_norm, "row-normalized", False),
+    )
+    for ax, mat, subtitle, show_int in panels:
+        im = ax.imshow(mat, cmap="Blues", vmin=0, vmax=(mat.max() if mat.max() > 0 else 1))
+        ax.set_xticks(range(len(labels)))
+        ax.set_yticks(range(len(labels)))
+        ax.set_xticklabels([str(c) for c in labels])
+        ax.set_yticklabels([str(c) for c in labels])
+        ax.set_xlabel("Predicted difficulty")
+        ax.set_ylabel("True difficulty")
+        ax.set_title(subtitle, fontsize=9)
+        ax.spines["top"].set_visible(True)
+        ax.spines["right"].set_visible(True)
+        for i in range(cm.shape[0]):
+            for j in range(cm.shape[1]):
+                val = cm[i, j] if show_int else row_norm[i, j]
+                text = f"{int(val)}" if show_int else f"{val:.2f}"
+                ref = mat[i, j]
+                color = "white" if ref > 0.55 * (mat.max() if mat.max() > 0 else 1) else "#1b2a3a"
+                ax.text(j, i, text, ha="center", va="center", color=color, fontsize=8)
+        fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+    fig.suptitle(f"{title}  (n={n})", fontsize=11, y=1.02)
+    savefig(fig, out)
+    pd.DataFrame(cm, index=[f"true_{c}" for c in labels], columns=[f"pred_{c}" for c in labels]).to_csv(
+        out.with_name(out.name + "_counts.csv")
+    )
 
 
 def run_experiment(mode: str, df, geo_cols, rad_cols, y, skf, class_to_idx, idx_to_class):
@@ -497,6 +533,15 @@ def main():
         plot_bar(df_te, title, OUT_DIR / f"{mode}_bar")
         plot_lines(df_tr, df_te, title, OUT_DIR, mode)
         plot_table(df_tr, df_te, f"{title} · 模型评估", OUT_DIR / f"{mode}_table")
+        present = np.sort(np.unique(y))
+        plot_confusion(
+            y,
+            oof["BalancedRF"],
+            present,
+            f"{title} · BalancedRF OOF",
+            OUT_DIR / f"{mode}_confusion_BalancedRF",
+            n=len(df),
+        )
 
         a = df_tr.copy(); a["组别"] = "训练集"; a["实验"] = title
         b = df_te.copy(); b["组别"] = "测试集"; b["实验"] = title
@@ -517,6 +562,17 @@ def redraw_from_csv() -> None:
         plot_bar(df_te, title, OUT_DIR / f"{mode}_bar")
         plot_lines(df_tr, df_te, title, OUT_DIR, mode)
         plot_table(df_tr, df_te, f"{title} · 模型评估", OUT_DIR / f"{mode}_table")
+        oof_path = OUT_DIR / f"{mode}_oof_predictions.csv"
+        if oof_path.exists():
+            oof_df = pd.read_csv(oof_path)
+            plot_confusion(
+                oof_df["y_true"],
+                oof_df["BalancedRF"],
+                np.sort(oof_df["y_true"].unique()),
+                f"{title} · BalancedRF OOF",
+                OUT_DIR / f"{mode}_confusion_BalancedRF",
+                n=len(oof_df),
+            )
     print("redrawn", OUT_DIR)
 
 

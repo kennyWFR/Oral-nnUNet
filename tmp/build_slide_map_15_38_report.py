@@ -119,7 +119,7 @@ def parse_radiomics_taxonomy(rcols):
     cls = Counter()
     rows = []
     pat = re.compile(
-        r"^(?P<filt>original|wavelet-[A-Z]+|log-sigma-[\d\.]+-mm-3D|"
+        r"^(?P<filt>original|wavelet-[A-Z]+|log-sigma-[\d\-]+-mm-3D|"
         r"square|squareroot|logarithm|exponential|gradient|lbp-2D)_"
         r"(?P<cls>firstorder|shape|glcm|glrlm|glszm|gldm|ngtdm)_(?P<name>.+)$"
     )
@@ -324,26 +324,72 @@ def fig_s17_pipeline():
     save(fig, "s17_tech_route")
 
 
+def _pie_with_legend(ax, labels, sizes, colors, title: str):
+    """饼图：扇区不放长标签，右侧图例列出名称/数量/占比，避免重叠。"""
+    total = float(sum(sizes))
+    wedges, *_rest = ax.pie(
+        sizes,
+        labels=None,
+        autopct=lambda p: f"{p:.1f}%" if p >= 4 else "",
+        colors=colors[: len(labels)],
+        startangle=90,
+        pctdistance=0.68,
+        wedgeprops=dict(linewidth=0.6, edgecolor="white"),
+        textprops={"fontsize": 8},
+    )
+    legend_labels = [f"{lab}  {cnt} ({100 * cnt / total:.1f}%)" for lab, cnt in zip(labels, sizes)]
+    ax.legend(
+        wedges,
+        legend_labels,
+        loc="center left",
+        bbox_to_anchor=(0.98, 0.5),
+        fontsize=8,
+        frameon=False,
+        handlelength=1.0,
+        borderaxespad=0.0,
+    )
+    ax.set_title(title, fontsize=11, pad=8)
+
+
 def fig_s19_feature_schema(tax_df, filt, cls):
-    fig, axes = plt.subplots(1, 2, figsize=(9, 3.8))
-    # filter pie
-    labs = list(filt.keys())
-    sizes = [filt[k] for k in labs]
-    axes[0].pie(sizes, labels=labs, autopct=lambda p: f"{p:.1f}%\n({int(round(p/100*sum(sizes)))})",
-                colors=[PAL["blue"], PAL["orange"], PAL["green"], PAL["purple"], PAL["grey"]][:len(labs)],
-                startangle=90, textprops={"fontsize": 8})
-    axes[0].set_title(f"滤波家族分布（n={sum(sizes)}）")
-    # class bar
-    order = sorted(cls.items(), key=lambda t: -t[1])
-    axes[1].barh([k for k, _ in order][::-1], [v for _, v in order][::-1], color=PAL["blue"], alpha=0.85)
-    axes[1].set_xlabel("特征数")
-    axes[1].set_title("特征类别分布")
-    fig.suptitle("特征提取概览（对应第19页）", fontsize=12)
-    fig.tight_layout()
+    """第19页：滤波家族饼图 + 滤波家族柱状图（柱状图与 s28 对调）。"""
+    fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.2))
+
+    order_f = sorted(filt.items(), key=lambda t: -t[1])
+    flabs = [k for k, _ in order_f]
+    fsizes = [v for _, v in order_f]
+    colors_f = [PAL["green"], PAL["sky"], PAL["orange"], PAL["blue"], PAL["purple"], PAL["grey"]]
+    _pie_with_legend(axes[0], flabs, fsizes, colors_f, f"滤波家族分布（n={sum(fsizes)}）")
+
+    x = np.arange(len(flabs))
+    bars = axes[1].bar(
+        x, fsizes,
+        color=[colors_f[i % len(colors_f)] for i in range(len(flabs))],
+        edgecolor="black", lw=0.5, width=0.65,
+    )
+    axes[1].set_xticks(x)
+    axes[1].set_xticklabels(flabs, fontsize=10)
+    axes[1].set_ylabel("特征数")
+    axes[1].set_title("滤波家族柱状图")
+    ymax = max(fsizes) * 1.18 if fsizes else 1
+    axes[1].set_ylim(0, ymax)
+    for b, v in zip(bars, fsizes):
+        axes[1].text(
+            b.get_x() + b.get_width() / 2, v + ymax * 0.02, str(v),
+            ha="center", va="bottom", fontsize=9,
+        )
+    axes[1].spines["top"].set_visible(False)
+    axes[1].spines["right"].set_visible(False)
+
+    fig.suptitle("特征提取概览（对应第19页）", fontsize=12, y=0.98)
+    fig.tight_layout(rect=[0, 0, 1, 0.94])
     save(fig, "s19_feature_extraction_overview")
     tax_df.to_csv(OUT / "s19_radiomics_taxonomy.csv", index=False, encoding="utf-8-sig")
-    pd.DataFrame({"filter_family": labs, "count": sizes}).to_csv(OUT / "s19_filter_counts.csv", index=False, encoding="utf-8-sig")
-    pd.DataFrame({"feature_class": [k for k, _ in order], "count": [v for _, v in order]}).to_csv(
+    pd.DataFrame({"filter_family": flabs, "count": fsizes}).to_csv(
+        OUT / "s19_filter_counts.csv", index=False, encoding="utf-8-sig"
+    )
+    order_c = sorted(cls.items(), key=lambda t: -t[1])
+    pd.DataFrame({"feature_class": [k for k, _ in order_c], "count": [v for _, v in order_c]}).to_csv(
         OUT / "s19_class_counts.csv", index=False, encoding="utf-8-sig"
     )
 
@@ -426,28 +472,40 @@ def fig_s27_baseline(df):
 
 
 def fig_s28_radiomics_stats(filt, cls):
-    # pie + bar + table like slide 28
-    fig = plt.figure(figsize=(10, 4.2))
+    """第28页：特征类别饼图 + 特征类别柱状图 + 统计表（柱状图与 s19 对调）。"""
+    fig = plt.figure(figsize=(12.5, 4.6))
     ax1 = fig.add_subplot(1, 3, 1)
     ax2 = fig.add_subplot(1, 3, 2)
     ax3 = fig.add_subplot(1, 3, 3)
     ax3.axis("off")
 
-    labs = list(cls.keys())
-    sizes = [cls[k] for k in labs]
-    # merge tiny if needed
+    order_c = sorted(cls.items(), key=lambda t: -t[1])
+    labs = [k for k, _ in order_c]
+    sizes = [v for _, v in order_c]
     cmap = [PAL["blue"], PAL["orange"], PAL["green"], PAL["red"], PAL["sky"], PAL["purple"], PAL["yellow"], PAL["grey"]]
-    ax1.pie(sizes, labels=labs, autopct="%1.1f%%", colors=cmap[:len(labs)], startangle=90, textprops={"fontsize": 8})
-    ax1.set_title("特征类别占比")
+    _pie_with_legend(ax1, labs, sizes, cmap, "特征类别占比")
 
-    flabs = list(filt.keys())
-    fsizes = [filt[k] for k in flabs]
-    ax2.bar(flabs, fsizes, color=[PAL["blue"], PAL["orange"], PAL["green"], PAL["purple"]][:len(flabs)],
-            edgecolor="black", lw=0.5)
-    ax2.set_ylabel("数量")
-    ax2.set_title("滤波家族柱状图")
-    for i, v in enumerate(fsizes):
-        ax2.text(i, v + 10, str(v), ha="center", fontsize=8)
+    # 中：特征类别柱状图（原误放在 s19）
+    y_pos = np.arange(len(labs))
+    bars = ax2.barh(
+        y_pos[::-1], sizes[::-1],
+        color=PAL["blue"], alpha=0.9, edgecolor="black", lw=0.4, height=0.7,
+    )
+    ax2.set_yticks(y_pos[::-1])
+    ax2.set_yticklabels(labs[::-1], fontsize=9)
+    ax2.set_xlabel("特征数")
+    ax2.set_title("特征类别柱状图")
+    xmax = max(sizes) * 1.28
+    ax2.set_xlim(0, xmax)
+    for b, v in zip(bars, sizes[::-1]):
+        ax2.text(
+            min(v + xmax * 0.02, xmax * 0.98),
+            b.get_y() + b.get_height() / 2,
+            str(v),
+            va="center", ha="left", fontsize=8,
+        )
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
 
     tab = pd.DataFrame({
         "特征类别": labs + ["合计"],
@@ -456,14 +514,18 @@ def fig_s28_radiomics_stats(filt, cls):
     })
     tbl = ax3.table(cellText=tab.values, colLabels=tab.columns, loc="center", cellLoc="center")
     tbl.auto_set_font_size(False)
-    tbl.set_fontsize(8)
-    tbl.scale(1.1, 1.3)
-    ax3.set_title("特征类别统计表", fontsize=11, pad=8)
-    fig.suptitle(f"影像组学特征统计学概述（对应第28页；共 {sum(sizes)} 个特征）", fontsize=12)
-    fig.tight_layout()
+    tbl.set_fontsize(9)
+    tbl.scale(1.15, 1.45)
+    ax3.set_title("特征类别统计表", fontsize=11, pad=10)
+
+    fig.suptitle(f"影像组学特征统计学概述（对应第28页；共 {sum(sizes)} 个特征）", fontsize=12, y=0.98)
+    fig.tight_layout(rect=[0, 0, 1, 0.94])
     save(fig, "s28_radiomics_composition")
     tab.to_csv(OUT / "s28_feature_class_table.csv", index=False, encoding="utf-8-sig")
-    pd.DataFrame({"filter": flabs, "count": fsizes}).to_csv(OUT / "s28_filter_table.csv", index=False, encoding="utf-8-sig")
+    order_f = sorted(filt.items(), key=lambda t: -t[1])
+    pd.DataFrame({"filter": [k for k, _ in order_f], "count": [v for _, v in order_f]}).to_csv(
+        OUT / "s28_filter_table.csv", index=False, encoding="utf-8-sig"
+    )
 
 
 def fig_s29_tsne(df, rcols, y):
