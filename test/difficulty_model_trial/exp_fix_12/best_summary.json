@@ -1,0 +1,10 @@
+{
+  "best_1vs2_tag": "palp5_no_oral_BalancedRF",
+  "best_1vs2_macro_f1": 0.7419530823786142,
+  "best_1vs2_acc": 0.7441860465116279,
+  "best_4class_tag": "resid_anterior_LogReg_gate0.10",
+  "best_4class_macro_f1": 0.6248860788334472,
+  "best_4class_qwk": 0.6631016042780749,
+  "baseline_4class_macro_f1": 0.5892537694863276,
+  "baseline_swap_12": 11
+}

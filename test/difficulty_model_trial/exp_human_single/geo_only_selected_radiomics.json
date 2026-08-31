@@ -1,0 +1,27 @@
+[
+  {
+    "fold": 1,
+    "n_feat": 24,
+    "radiomics": []
+  },
+  {
+    "fold": 2,
+    "n_feat": 24,
+    "radiomics": []
+  },
+  {
+    "fold": 3,
+    "n_feat": 24,
+    "radiomics": []
+  },
+  {
+    "fold": 4,
+    "n_feat": 24,
+    "radiomics": []
+  },
+  {
+    "fold": 5,
+    "n_feat": 24,
+    "radiomics": []
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "n": 60,
+  "dist": {
+    "1": 26,
+    "2": 17,
+    "4": 10,
+    "5": 7
+  },
+  "n_splits": 5,
+  "split_note": "分层 5 折",
+  "cohort": "模型识别单结石，去掉难度3",
+  "train_row": "各折训练集预测的指标均值",
+  "test_row": "pooled OOF",
+  "radiomics_select": "fold-internal Spearman top100 → mRMR-FCQ k=12"
+}

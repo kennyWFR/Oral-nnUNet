@@ -1,0 +1,30 @@
+{
+  "n_total": 60,
+  "n_train": 42,
+  "n_test": 18,
+  "dist": {
+    "1": 26,
+    "2": 17,
+    "4": 10,
+    "5": 7
+  },
+  "n_geo": 24,
+  "n_rad_selected": 12,
+  "selected_radiomics": [
+    "log-sigma-3-0-mm-3D_gldm_GrayLevelNonUniformity",
+    "wavelet-LLH_glcm_DifferenceEntropy",
+    "log-sigma-5-0-mm-3D_gldm_DependenceNonUniformityNormalized",
+    "log-sigma-3-0-mm-3D_firstorder_Maximum",
+    "wavelet-HHL_glcm_MCC",
+    "log-sigma-2-0-mm-3D_glszm_LargeAreaHighGrayLevelEmphasis",
+    "log-sigma-4-0-mm-3D_glszm_SmallAreaLowGrayLevelEmphasis",
+    "log-sigma-3-0-mm-3D_glszm_SizeZoneNonUniformityNormalized",
+    "wavelet-HLL_glszm_LargeAreaLowGrayLevelEmphasis",
+    "wavelet-HLH_glcm_ClusterProminence",
+    "log-sigma-4-0-mm-3D_firstorder_Maximum",
+    "wavelet-HLH_glcm_ClusterShade"
+  ],
+  "model": "BalancedRandomForestClassifier",
+  "cohort": "模型识别单结石，去掉难度3",
+  "metric": "sum over classes of mean(|SHAP|) on held-out test"
+}

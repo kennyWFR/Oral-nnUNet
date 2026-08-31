@@ -1,0 +1,21 @@
+{
+  "recall_1": 0.68,
+  "recall_2": 0.2727272727272727,
+  "recall_3": 0.5714285714285714,
+  "recall_4": 0.6,
+  "recall_5": 0.4,
+  "acc_12": 0.5555555555555556,
+  "swap_12": 10,
+  "true12_to_3": 2,
+  "true3_to_1": 2,
+  "true3_to_2": 0,
+  "Macro-F1": 0.5031746031746032,
+  "Micro-F1": 0.5517241379310345,
+  "QWK": 0.5713396608059748,
+  "Kappa": 0.3791683820502264,
+  "tag": "A_flat_5class_geo_rad_HistGBDT",
+  "architecture": "flat_5class",
+  "feature_mode": "geo_rad",
+  "model": "HistGBDT",
+  "params": "{\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 3, \"min_samples_leaf\": 8}"
+}

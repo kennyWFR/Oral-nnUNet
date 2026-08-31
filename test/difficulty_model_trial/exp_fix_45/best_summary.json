@@ -1,0 +1,9 @@
+{
+  "best_4vs5_isolated": "vol_x_caudal_BalancedRF",
+  "best_4class_tag": "resid45_flat_h+12_height_g10",
+  "best_4class_macro_f1": 0.6919913419913419,
+  "best_4class_qwk": 0.6894904458598726,
+  "best_recall_4": 0.8,
+  "best_recall_5": 0.5714285714285714,
+  "baseline_geo24_macro_f1": 0.5892537694863276
+}

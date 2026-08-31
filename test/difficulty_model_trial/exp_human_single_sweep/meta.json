@@ -1,0 +1,27 @@
+{
+  "difficulty_file": "C:\\Users\\Junbo\\PycharmProjects\\nnUNet\\asset\\难度评分_人工识别单结石",
+  "n_labels": 85,
+  "n": 58,
+  "class_counts": {
+    "1": 25,
+    "2": 11,
+    "3": 7,
+    "4": 10,
+    "5": 5
+  },
+  "n_splits": 5,
+  "primary_metric": "Macro-F1",
+  "tie_break": [
+    "QWK",
+    "acc_12",
+    "recall_3"
+  ],
+  "architectures": [
+    "flat_5class",
+    "cascade_endo_basket",
+    "cascade_low_high",
+    "clinical_cascade",
+    "clinical_mix_depthgeo",
+    "clinical_mix_s3geo"
+  ]
+}

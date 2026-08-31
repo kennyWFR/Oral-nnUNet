@@ -1,0 +1,23 @@
+{
+  "n_labels_file": 85,
+  "n_modeled": 58,
+  "class_counts": {
+    "1": 25,
+    "2": 11,
+    "3": 7,
+    "4": 10,
+    "5": 5
+  },
+  "n_splits": 5,
+  "split_note": "分层 5 折",
+  "balanced_rf": {
+    "n_estimators": 500,
+    "sampling_strategy": "all",
+    "replacement": true,
+    "bootstrap": false
+  },
+  "radiomics_select": "fold-internal Spearman top100 → mRMR-FCQ k=12",
+  "metrics": "Macro-F1 / Micro-F1 / QWK / unweighted Kappa",
+  "train_row": "mean of in-fold training predictions",
+  "test_row": "pooled OOF"
+}

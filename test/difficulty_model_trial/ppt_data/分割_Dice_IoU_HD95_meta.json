@@ -1,0 +1,26 @@
+{
+  "n_val_cases": 13,
+  "source_summary": "C:\\Users\\Junbo\\PycharmProjects\\nnUNet\\nnUNet_results\\Dataset001_XXY\\nnUNetTrainer__nnUNetPlans__3d_fullres\\fold_0\\validation\\summary.json",
+  "Dice_IoU": "mean of per-case values",
+  "HD95": "median of per-case bidirectional surface HD95, mm",
+  "summary": [
+    {
+      "结构": "结石",
+      "Dice": 0.8549385384615386,
+      "IoU": 0.766125153846154,
+      "HD95_mm": 0.410156,
+      "Dice_sd": 0.13721702550073453,
+      "IoU_sd": 0.17711849043123934,
+      "HD95_mm_mean": 2.8329419230769233
+    },
+    {
+      "结构": "腺体",
+      "Dice": 0.8727514615384615,
+      "IoU": 0.7804194615384616,
+      "HD95_mm": 2.401709,
+      "Dice_sd": 0.07186425445311852,
+      "IoU_sd": 0.1053401471089532,
+      "HD95_mm_mean": 3.381423923076923
+    }
+  ]
+}

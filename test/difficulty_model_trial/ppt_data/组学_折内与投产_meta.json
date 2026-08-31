@@ -1,0 +1,98 @@
+{
+  "n": 60,
+  "dist": {
+    "1": 26,
+    "2": 17,
+    "4": 10,
+    "5": 7
+  },
+  "production_12": [
+    "log-sigma-4-0-mm-3D_firstorder_Maximum",
+    "wavelet-HLL_gldm_SmallDependenceEmphasis",
+    "log-sigma-3-0-mm-3D_glszm_SizeZoneNonUniformityNormalized",
+    "original_shape_Sphericity",
+    "wavelet-HHL_glszm_SmallAreaLowGrayLevelEmphasis",
+    "log-sigma-2-0-mm-3D_firstorder_Skewness",
+    "wavelet-LLH_glcm_ClusterProminence",
+    "log-sigma-5-0-mm-3D_glrlm_LongRunHighGrayLevelEmphasis",
+    "log-sigma-2-0-mm-3D_glcm_Imc1",
+    "wavelet-HLH_glcm_DifferenceVariance",
+    "log-sigma-2-0-mm-3D_glszm_LargeAreaHighGrayLevelEmphasis",
+    "wavelet-HHH_firstorder_Median"
+  ],
+  "fold_lists": [
+    [
+      "log-sigma-2-0-mm-3D_glszm_LargeAreaHighGrayLevelEmphasis",
+      "wavelet-HLH_glcm_ClusterProminence",
+      "log-sigma-4-0-mm-3D_firstorder_Maximum",
+      "log-sigma-1-0-mm-3D_gldm_LargeDependenceHighGrayLevelEmphasis",
+      "log-sigma-2-0-mm-3D_firstorder_Kurtosis",
+      "log-sigma-2-0-mm-3D_glcm_Imc1",
+      "log-sigma-3-0-mm-3D_glszm_SizeZoneNonUniformityNormalized",
+      "log-sigma-5-0-mm-3D_glcm_ClusterShade",
+      "wavelet-HLH_firstorder_Mean",
+      "wavelet-HLL_firstorder_Median",
+      "log-sigma-5-0-mm-3D_firstorder_Maximum",
+      "wavelet-HHL_gldm_DependenceVariance"
+    ],
+    [
+      "log-sigma-3-0-mm-3D_gldm_GrayLevelNonUniformity",
+      "wavelet-HLH_glcm_Contrast",
+      "log-sigma-2-0-mm-3D_firstorder_Maximum",
+      "wavelet-LLH_glcm_ClusterProminence",
+      "log-sigma-4-0-mm-3D_glszm_SmallAreaLowGrayLevelEmphasis",
+      "log-sigma-3-0-mm-3D_ngtdm_Busyness",
+      "wavelet-HHL_glcm_MCC",
+      "log-sigma-2-0-mm-3D_glszm_LargeAreaHighGrayLevelEmphasis",
+      "log-sigma-2-0-mm-3D_glcm_Imc1",
+      "wavelet-HHL_firstorder_Median",
+      "log-sigma-4-0-mm-3D_firstorder_Maximum",
+      "wavelet-HHH_firstorder_Median"
+    ],
+    [
+      "log-sigma-4-0-mm-3D_firstorder_Maximum",
+      "wavelet-HHH_firstorder_Kurtosis",
+      "wavelet-HLL_gldm_SmallDependenceEmphasis",
+      "wavelet-HHH_glszm_SmallAreaLowGrayLevelEmphasis",
+      "log-sigma-3-0-mm-3D_glszm_SizeZoneNonUniformityNormalized",
+      "wavelet-LHH_glcm_Correlation",
+      "log-sigma-5-0-mm-3D_firstorder_Skewness",
+      "original_shape_Sphericity",
+      "wavelet-HHH_firstorder_Median",
+      "log-sigma-4-0-mm-3D_glszm_SmallAreaLowGrayLevelEmphasis",
+      "log-sigma-2-0-mm-3D_firstorder_Maximum",
+      "log-sigma-2-0-mm-3D_glcm_Imc1"
+    ],
+    [
+      "log-sigma-2-0-mm-3D_gldm_GrayLevelNonUniformity",
+      "log-sigma-2-0-mm-3D_firstorder_Skewness",
+      "wavelet-HLH_glcm_ClusterProminence",
+      "log-sigma-3-0-mm-3D_glszm_SizeZoneNonUniformityNormalized",
+      "wavelet-HHL_glcm_MCC",
+      "wavelet-HHL_gldm_SmallDependenceEmphasis",
+      "log-sigma-2-0-mm-3D_glcm_ClusterShade",
+      "wavelet-LLH_ngtdm_Complexity",
+      "log-sigma-2-0-mm-3D_glrlm_GrayLevelNonUniformity",
+      "log-sigma-4-0-mm-3D_glszm_SmallAreaLowGrayLevelEmphasis",
+      "wavelet-HLH_glcm_DifferenceVariance",
+      "log-sigma-3-0-mm-3D_firstorder_Maximum"
+    ],
+    [
+      "log-sigma-4-0-mm-3D_firstorder_Maximum",
+      "wavelet-HHH_glcm_MCC",
+      "log-sigma-1-0-mm-3D_glszm_LargeAreaLowGrayLevelEmphasis",
+      "log-sigma-2-0-mm-3D_glszm_LargeAreaHighGrayLevelEmphasis",
+      "wavelet-HHH_firstorder_Median",
+      "log-sigma-2-0-mm-3D_glcm_Imc1",
+      "wavelet-HLH_glcm_ClusterShade",
+      "wavelet-HHL_glszm_SmallAreaLowGrayLevelEmphasis",
+      "wavelet-HLL_glszm_ZoneVariance",
+      "log-sigma-3-0-mm-3D_firstorder_Maximum",
+      "wavelet-LLH_glcm_ClusterProminence",
+      "wavelet-HLH_glcm_Idn"
+    ]
+  ],
+  "n_unique_across_folds": 41,
+  "n_in_at_least_2_folds": 11,
+  "n_in_all_5_folds": 0
+}

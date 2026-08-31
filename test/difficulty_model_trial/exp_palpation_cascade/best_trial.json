@@ -1,0 +1,19 @@
+{
+  "recall_1": 0.5769230769230769,
+  "recall_2": 0.6470588235294118,
+  "recall_4": 0.8,
+  "recall_5": 0.42857142857142855,
+  "acc_12": 0.6046511627906976,
+  "swap_12": 11,
+  "n": 60,
+  "n_pred_as_3": 0,
+  "Macro-F1": 0.5892537694863276,
+  "Micro-F1": 0.6166666666666667,
+  "QWK": 0.6363146551724138,
+  "Kappa": 0.4682080924855492,
+  "tag": "B_flat_geo_rad_BalancedRF_{\"max_depth\": null, \"min_samples_leaf\": 3, \"n_estimators\": 500}",
+  "architecture": "flat",
+  "structure": "geo_rad",
+  "model": "BalancedRF",
+  "params": "{\"n_estimators\": 500, \"max_depth\": null, \"min_samples_leaf\": 3}"
+}

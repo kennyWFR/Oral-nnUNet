@@ -1,0 +1,20 @@
+{
+  "recall_1": 0.5384615384615384,
+  "recall_2": 0.6470588235294118,
+  "recall_3": 0.3333333333333333,
+  "recall_4": 0.7,
+  "recall_5": 0.42857142857142855,
+  "acc_12": 0.5813953488372093,
+  "swap_12": 13,
+  "true12_to_3": 5,
+  "true3_to_1": 3,
+  "true3_to_2": 2,
+  "Macro-F1": 0.5321792392005158,
+  "Micro-F1": 0.5416666666666666,
+  "QWK": 0.7392218717139853,
+  "Kappa": 0.39924146649810366,
+  "tag": "A_baseline_geo_rad",
+  "architecture": "flat_5class",
+  "illegal_outer_to_45": 0,
+  "n_remap_outer": NaN
+}

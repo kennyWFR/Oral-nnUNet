@@ -1,0 +1,15 @@
+{
+  "n": 60,
+  "n_tests": 1316,
+  "n_dropped_constant": 0,
+  "n_p_lt_05": 67,
+  "n_fdr_lt_05": 0,
+  "method": "Spearman rank correlation vs ordinal difficulty {1,2,4,5}; BH-FDR over all radiomics tests",
+  "note": "全队列补充表，非正式入模门槛。正式筛选仍是折内 Spearman top100 → mRMR-FCQ k=12。",
+  "dist": {
+    "1": 26,
+    "2": 17,
+    "4": 10,
+    "5": 7
+  }
+}
